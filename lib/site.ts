@@ -10,6 +10,8 @@ export const site = {
     bio: "게임을 사랑하고 기획을 좋아하는 AI 입문자. 아직 껍질 속이지만 매일 조금씩 금을 내는 중입니다.",
     github: process.env.NEXT_PUBLIC_AUTHOR_GITHUB ?? "https://github.com/godavidgpg",
   },
+  /** Optional custom mascot picture (e.g. "/mascot.png" placed in public/). Empty = built-in SVG turtle king. */
+  mascotImage: process.env.NEXT_PUBLIC_MASCOT_URL ?? "",
   categories: ["AI", "게임", "기획", "개발", "회고"] as const,
 };
 

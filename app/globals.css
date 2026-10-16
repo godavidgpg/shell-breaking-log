@@ -3,28 +3,28 @@
 
 :root {
   --bg: #fbfaf6;
-  --fg: #1b2a26;
-  --muted: #5f6f69;
-  --primary: #1f6f5c;
-  --primary-soft: #e3f1ec;
-  --accent: #f4a21f;
-  --accent-soft: #fdf0d8;
-  --border: #e6e3da;
+  --fg: #1b2a3a;
+  --muted: #5f6b7a;
+  --primary: #2b5c9e;
+  --primary-soft: #e4eef9;
+  --accent: #f4b31f;
+  --accent-soft: #fdf1d6;
+  --border: #e3e3dc;
   --card: #ffffff;
   --code-bg: #0d1117;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1715;
-    --fg: #e8efec;
-    --muted: #93a39d;
-    --primary: #4fb594;
-    --primary-soft: #173129;
-    --accent: #f6b445;
-    --accent-soft: #3a2a0c;
-    --border: #243330;
-    --card: #15201d;
+    --bg: #0f161f;
+    --fg: #e8eef5;
+    --muted: #94a3b5;
+    --primary: #74ace8;
+    --primary-soft: #16283e;
+    --accent: #f6c04a;
+    --accent-soft: #3a2c0c;
+    --border: #243246;
+    --card: #151f2c;
   }
 }
 

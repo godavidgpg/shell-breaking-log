@@ -25,19 +25,19 @@ export async function ogImage({ title, subtitle, kicker }: { title: string; subt
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "linear-gradient(135deg, #e3f1ec 0%, #fbfaf6 60%, #fdf0d8 100%)",
+          background: "linear-gradient(135deg, #e4eef9 0%, #fbfaf6 60%, #fdf1d6 100%)",
           padding: 64,
           fontFamily: "Noto Sans KR",
-          color: "#1b2a26",
+          color: "#1b2a3a",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
-          <div style={{ display: "flex", fontSize: 28, color: "#1f6f5c" }}>{kicker ?? site.name}</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#2b5c9e" }}>{kicker ?? site.name}</div>
           <div style={{ display: "flex", fontSize: title.length > 30 ? 56 : 68, fontWeight: 700, lineHeight: 1.25, maxWidth: 820 }}>{title}</div>
-          <div style={{ display: "flex", fontSize: 28, color: "#5f6f69" }}>{subtitle ?? site.tagline}</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#5f6b7a" }}>{subtitle ?? site.tagline}</div>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end" }}>
-          <Mascot size={300} title="" />
+          <Mascot size={300} title="" svgOnly />
         </div>
       </div>
     ),
