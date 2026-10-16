@@ -11,7 +11,11 @@
 - `lib/storage.ts` — 저장 위치. `GITHUB_TOKEN`+`GITHUB_REPO`가 있으면 GitHub 커밋, 없으면 로컬 파일.
 - `lib/seo.ts` — 페이지별 canonical/OG/Twitter 메타 헬퍼(`pageMeta`)와 저자 `@id`. 새 페이지는 이걸로 메타를 만든다.
 - `lib/seo-check.ts` — 에디터 SEO 패널과 `scripts/seo-check.ts` CLI가 공유하는 검사 규칙.
-- `.claude/skills/write-post/SKILL.md` — 프로젝트를 읽고 글을 자동 작성하는 절차. 글 생성 요청은 이 스킬을 따른다.
+- `.claude/skills/seo-polish/SKILL.md` — 사용자가 쓴 글의 제목·설명·소제목·이미지 배치·링크만 SEO에 맞게 다듬는 절차.
+
+## 글쓰기 원칙
+
+글은 사용자가 직접 쓴다(개인 성장 기록). Claude는 글을 대신 쓰거나 본문 문장을 고치지 않는다. 허용되는 자동화는 SEO 포장(제목, 메타 설명, 소제목 구조, 이미지 alt/배치, 내부·외부 링크, 태그)뿐이며 `/seo-polish <slug>`를 따른다.
 
 ## 명령
 
