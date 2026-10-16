@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { Markdown } from "@/components/Markdown";
 import { Mascot } from "@/components/Mascot";
@@ -38,7 +39,16 @@ export async function generateMetadata({ params }: PageProps<"/posts/[slug]">): 
   };
 }
 
-export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
+// params are runtime data when a route is re-rendered after revalidation, so the body streams inside Suspense.
+export default function PostPage({ params }: PageProps<"/posts/[slug]">) {
+  return (
+    <Suspense fallback={<p className="text-muted">불러오는 중...</p>}>
+      <PostArticle params={params} />
+    </Suspense>
+  );
+}
+
+async function PostArticle({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post || post.draft) notFound();

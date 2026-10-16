@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { PostList } from "@/components/PostList";
 import { Sidebar } from "@/components/Sidebar";
 import { getAllPosts } from "@/lib/posts";
@@ -11,6 +12,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/category/[category]">): Promise<Metadata> {
   const category = decodeURIComponent((await params).category);
+  if (!(site.categories as readonly string[]).includes(category)) return { title: "카테고리를 찾을 수 없어요", robots: { index: false } };
   return {
     title: `${category} 카테고리`,
     description: `${site.name}의 '${category}' 카테고리 글 모음입니다.`,
@@ -18,7 +20,15 @@ export async function generateMetadata({ params }: PageProps<"/category/[categor
   };
 }
 
-export default async function CategoryPage({ params }: PageProps<"/category/[category]">) {
+export default function CategoryPage({ params }: PageProps<"/category/[category]">) {
+  return (
+    <Suspense fallback={<p className="text-muted">불러오는 중...</p>}>
+      <CategoryPosts params={params} />
+    </Suspense>
+  );
+}
+
+async function CategoryPosts({ params }: { params: Promise<{ category: string }> }) {
   const category = decodeURIComponent((await params).category);
   if (!(site.categories as readonly string[]).includes(category)) notFound();
   const posts = getAllPosts().filter((p) => p.category === category);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { PostList } from "@/components/PostList";
 import { Sidebar } from "@/components/Sidebar";
 import { getAllPosts, getAllTags } from "@/lib/posts";
@@ -11,6 +12,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/tags/[tag]">): Promise<Metadata> {
   const tag = decodeURIComponent((await params).tag);
+  if (!getAllTags().some((t) => t.tag === tag)) return { title: "태그를 찾을 수 없어요", robots: { index: false } };
   return {
     title: `#${tag} 태그 글`,
     description: `${site.name}에서 '${tag}' 태그가 붙은 글 모음입니다.`,
@@ -18,7 +20,15 @@ export async function generateMetadata({ params }: PageProps<"/tags/[tag]">): Pr
   };
 }
 
-export default async function TagPage({ params }: PageProps<"/tags/[tag]">) {
+export default function TagPage({ params }: PageProps<"/tags/[tag]">) {
+  return (
+    <Suspense fallback={<p className="text-muted">불러오는 중...</p>}>
+      <TagPosts params={params} />
+    </Suspense>
+  );
+}
+
+async function TagPosts({ params }: { params: Promise<{ tag: string }> }) {
   const tag = decodeURIComponent((await params).tag);
   const posts = getAllPosts().filter((p) => p.tags.includes(tag));
   if (posts.length === 0) notFound();
