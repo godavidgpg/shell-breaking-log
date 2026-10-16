@@ -113,7 +113,7 @@ export function seoAutoFix(p: FixInput): { result: FixInput; changes: string[] }
   }
 
   const content = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
-  if (content !== p.content.replace(/\r\n/g, "\n") && !changes.some((c) => /이미지|H1|계층/.test(c))) changes.push("공백/빈 줄 정리");
+  if (content.trim() !== p.content.replace(/\r\n/g, "\n").trim() && !changes.some((c) => /이미지|H1|계층/.test(c))) changes.push("공백/빈 줄 정리");
 
   if (!description) {
     const para = content.split(/\n\s*\n/).find((b) => b.trim() && !/^#|^!\[|^>|^```|^\|/.test(b.trim())) ?? "";
