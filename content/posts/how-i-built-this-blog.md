@@ -1,16 +1,18 @@
 ---
 title: Next.js로 나만 글 쓸 수 있는 기술 블로그 만들기 (SEO 포함)
-description: 마크다운 파일을 GitHub에 저장하고 Vercel로 배포하는 Next.js 블로그에, 비밀번호로 보호되는 글쓰기 화면과 검색엔진 최적화를 붙인 과정을 정리합니다.
-date: "2026-10-16"
+description: >-
+  마크다운 파일을 GitHub에 저장하고 Vercel로 배포하는 Next.js 블로그에, 비밀번호로 보호되는 글쓰기 화면과 검색엔진 최적화를
+  붙인 과정을 정리합니다.
+date: '2026-10-16'
 tags:
   - Next.js
   - 블로그
   - SEO
   - Vercel
 category: 개발
-project: https://github.com/godavidgpg
+updated: '2026-10-16'
+project: 'https://github.com/godavidgpg'
 ---
-
 결론부터: 이 블로그는 Next.js 16 + 마크다운 파일 + GitHub 저장소 + Vercel 조합으로 만들었습니다. 글은 `content/posts` 폴더의 마크다운 파일 하나가 글 하나이고, 관리자 화면에서 저장하면 GitHub에 커밋이 생기면서 자동으로 다시 배포됩니다. 글쓰기 화면은 비밀번호와 서명된 쿠키로 보호해서 저만 들어갈 수 있습니다. SEO는 서버 렌더링, 글마다 자동 생성되는 OG 이미지, BlogPosting 구조화 데이터, 사이트맵과 RSS로 처리했습니다.
 
 ## 왜 Next.js와 마크다운을 골랐나요?
