@@ -2,20 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Mascot } from "@/components/Mascot";
+import { pageMeta, personId } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "소개",
-  description: `${site.author.name}는 누구인가요? ${site.name}을 쓰는 사람과 마스코트, 블로그를 만든 이유를 소개합니다.`,
-  alternates: { canonical: "/about" },
-};
+  description: `${site.author.name}은 누구인가요? ${site.name}을 쓰는 사람과 마스코트, 블로그를 만든 이유를 소개합니다.`,
+  path: "/about",
+});
 
 const profileJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   mainEntity: {
     "@type": "Person",
+    "@id": personId,
     name: site.author.name,
+    image: `${site.url}/opengraph-image`,
     description: site.author.bio,
     url: `${site.url}/about`,
     sameAs: [site.author.github],
@@ -30,7 +33,7 @@ export default function AboutPage() {
       <div className="flex flex-col sm:flex-row items-center gap-6">
         <Mascot size={180} />
         <div>
-          <h1 className="font-display text-3xl text-primary">{site.author.name}는 누구인가요?</h1>
+          <h1 className="font-display text-3xl text-primary">{site.author.name}은 누구인가요?</h1>
           <p className="mt-3 text-lg">{site.author.bio}</p>
         </div>
       </div>

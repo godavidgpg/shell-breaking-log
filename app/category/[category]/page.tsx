@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { PostList } from "@/components/PostList";
 import { Sidebar } from "@/components/Sidebar";
 import { getAllPosts } from "@/lib/posts";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -13,11 +14,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/category/[category]">): Promise<Metadata> {
   const category = decodeURIComponent((await params).category);
   if (!(site.categories as readonly string[]).includes(category)) return { title: "카테고리를 찾을 수 없어요", robots: { index: false } };
-  return {
+  const posts = getAllPosts().filter((p) => p.category === category);
+  const latest = posts.slice(0, 3).map((p) => p.title).join(", ");
+  return pageMeta({
     title: `${category} 카테고리`,
-    description: `${site.name}의 '${category}' 카테고리 글 모음입니다.`,
-    alternates: { canonical: `/category/${encodeURIComponent(category)}` },
-  };
+    description: latest ? `${site.name}의 ${category} 글 ${posts.length}편: ${latest}` : `${site.name}의 ${category} 카테고리. 아직 글이 없습니다.`,
+    path: `/category/${encodeURIComponent(category)}`,
+    noindex: posts.length === 0, // empty archives are thin content
+  });
 }
 
 export default function CategoryPage({ params }: PageProps<"/category/[category]">) {
@@ -37,7 +41,7 @@ async function CategoryPosts({ params }: { params: Promise<{ category: string }>
       <section>
         <h1 className="font-display text-3xl">{category}</h1>
         <p className="mt-1 text-muted text-sm">{posts.length}개의 기록</p>
-        <PostList posts={posts} />
+        <PostList posts={posts} heading="h2" />
       </section>
       <Sidebar />
     </div>

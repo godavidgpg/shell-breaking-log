@@ -8,7 +8,7 @@ export function formatDate(d: string) {
   return `${y}.${m}.${day}`;
 }
 
-export function PostList({ posts, emptyText = "아직 글이 없어요. 껍질 깨는 중..." }: { posts: PostMeta[]; emptyText?: string }) {
+export function PostList({ posts, emptyText = "아직 글이 없어요. 껍질 깨는 중...", heading: H = "h3" }: { posts: PostMeta[]; emptyText?: string; heading?: "h2" | "h3" }) {
   if (posts.length === 0) return <p className="text-muted py-10 text-center">{emptyText}</p>;
   return (
     <ol className="divide-y divide-border">
@@ -26,9 +26,9 @@ export function PostList({ posts, emptyText = "아직 글이 없어요. 껍질 �
                 <span aria-hidden="true">·</span>
                 <Link href={`/category/${encodeURIComponent(p.category)}`} className="text-primary font-medium">{p.category}</Link>
               </p>
-              <h2 className="mt-1.5 text-xl sm:text-2xl font-bold leading-snug">
+              <H className="mt-1.5 text-xl sm:text-2xl font-bold leading-snug">
                 <Link href={`/posts/${p.slug}`} className="hover:text-primary">{p.title}</Link>
-              </h2>
+              </H>
               <p className="mt-2 text-muted line-clamp-2">{p.description}</p>
               {p.tags.length > 0 && (
                 <ul className="mt-3 flex flex-wrap gap-1.5 text-xs">

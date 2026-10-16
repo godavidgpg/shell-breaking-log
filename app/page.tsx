@@ -2,7 +2,10 @@ import { Mascot } from "@/components/Mascot";
 import { PostList } from "@/components/PostList";
 import { Sidebar } from "@/components/Sidebar";
 import { getAllPosts } from "@/lib/posts";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
+
+export const metadata = pageMeta({ title: site.name, description: site.description, path: "/", absoluteTitle: true });
 
 export default function Home() {
   // shortcut: no pagination, all posts render on one page; add it past ~60 posts

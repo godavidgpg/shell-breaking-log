@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_KR, Jua, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { Mascot } from "@/components/Mascot";
+import { personId } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -18,12 +19,11 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s | ${site.name}` },
+  // Korean glyphs are about twice as wide as Latin ones, so the suffix stays short for SERP titles.
+  title: { default: site.name, template: `%s | ${site.author.name}` },
   description: site.description,
-  alternates: { canonical: "/", types: { "application/rss+xml": `${site.url}/feed.xml` } },
-  openGraph: { type: "website", locale: site.locale, siteName: site.name, title: site.name, description: site.description, url: "/" },
+  openGraph: { type: "website", locale: site.locale, siteName: site.name, title: site.name, description: site.description },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
@@ -37,7 +37,7 @@ const websiteJsonLd = {
   url: site.url,
   description: site.description,
   inLanguage: "ko",
-  author: { "@type": "Person", name: site.author.name, url: `${site.url}/about` },
+  author: { "@type": "Person", "@id": personId, name: site.author.name, url: `${site.url}/about` },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

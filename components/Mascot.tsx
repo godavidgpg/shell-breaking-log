@@ -9,8 +9,7 @@ export function Mascot({ size = 160, title = "거북왕 마스코트" }: { size?
       width={size}
       height={size}
       viewBox="0 0 200 200"
-      role="img"
-      aria-label={title}
+      {...(title ? { role: "img", "aria-label": title } : { "aria-hidden": true })}
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* shell */}

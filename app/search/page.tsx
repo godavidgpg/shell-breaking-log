@@ -13,7 +13,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
   return (
     <>
       <p className="mt-1 text-muted text-sm">{q ? `'${q}' 검색 결과 ${posts.length}개` : "검색어를 입력하세요."}</p>
-      <PostList posts={posts} emptyText={q ? "검색 결과가 없어요." : ""} />
+      <PostList posts={posts} heading="h2" emptyText={q ? "검색 결과가 없어요." : ""} />
     </>
   );
 }

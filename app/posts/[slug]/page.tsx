@@ -7,6 +7,7 @@ import { Markdown } from "@/components/Markdown";
 import { Mascot } from "@/components/Mascot";
 import { formatDate, PostList } from "@/components/PostList";
 import { getAllPosts, getPost, readingMinutes } from "@/lib/posts";
+import { isoDate, pageMeta, personId } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -17,25 +18,16 @@ export async function generateMetadata({ params }: PageProps<"/posts/[slug]">): 
   const { slug } = await params;
   const post = getPost(slug);
   if (!post || post.draft) return { title: "글을 찾을 수 없어요", robots: { index: false } };
-  const url = `/posts/${post.slug}`;
   return {
-    title: post.title,
-    description: post.description,
-    keywords: post.tags,
-    authors: [{ name: site.author.name, url: `${site.url}/about` }],
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
+    ...pageMeta({
       title: post.title,
       description: post.description,
-      publishedTime: post.date,
-      modifiedTime: post.updated ?? post.date,
-      authors: [site.author.name],
-      tags: post.tags,
-      ...(post.cover ? { images: [post.cover] } : {}),
-    },
-    twitter: { card: "summary_large_image", title: post.title, description: post.description },
+      path: `/posts/${post.slug}`,
+      type: "article",
+      article: { publishedTime: post.date, modifiedTime: post.updated ?? post.date, tags: post.tags, cover: post.cover },
+    }),
+    keywords: post.tags,
+    authors: [{ name: site.author.name, url: `${site.url}/about` }],
   };
 }
 
@@ -68,14 +60,14 @@ async function PostArticle({ params }: { params: Promise<{ slug: string }> }) {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     headline: post.title,
     description: post.description,
-    image: post.cover ?? `${url}/opengraph-image`,
-    datePublished: post.date,
-    dateModified: post.updated ?? post.date,
+    image: [post.cover, `${url}/opengraph-image`].filter(Boolean),
+    datePublished: isoDate(post.date),
+    dateModified: isoDate(post.updated ?? post.date),
     inLanguage: "ko",
     keywords: post.tags.join(", "),
     articleSection: post.category,
-    author: { "@type": "Person", name: site.author.name, url: `${site.url}/about` },
-    publisher: { "@type": "Person", name: site.author.name, url: site.url },
+    author: { "@type": "Person", "@id": personId, name: site.author.name, url: `${site.url}/about` },
+    publisher: { "@type": "Person", "@id": personId, name: site.author.name, url: site.url },
   };
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -117,7 +109,7 @@ async function PostArticle({ params }: { params: Promise<{ slug: string }> }) {
       </header>
       {post.cover && (
         // eslint-disable-next-line @next/next/no-img-element -- remote cover with unknown dimensions
-        <img src={post.cover} alt="" className="mt-6 w-full rounded-2xl border border-border" width={1200} height={630} fetchPriority="high" />
+        <img src={post.cover} alt={post.title} className="mt-6 w-full rounded-2xl border border-border" width={1200} height={630} fetchPriority="high" />
       )}
       <div className="prose mt-8">
         <Markdown content={post.content} />

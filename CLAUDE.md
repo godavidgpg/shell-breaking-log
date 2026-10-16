@@ -9,6 +9,7 @@
 - `components/Mascot.tsx` — 마스코트 SVG. 브라우저와 OG 이미지(satori)에서 같이 쓰므로 기본 도형만 사용.
 - `app/admin/*`, `app/api/admin/*`, `proxy.ts` — 비밀번호 보호 글쓰기 UI. 세션은 `lib/session.ts`.
 - `lib/storage.ts` — 저장 위치. `GITHUB_TOKEN`+`GITHUB_REPO`가 있으면 GitHub 커밋, 없으면 로컬 파일.
+- `lib/seo.ts` — 페이지별 canonical/OG/Twitter 메타 헬퍼(`pageMeta`)와 저자 `@id`. 새 페이지는 이걸로 메타를 만든다.
 - `lib/seo-check.ts` — 에디터 SEO 패널과 `scripts/seo-check.ts` CLI가 공유하는 검사 규칙.
 - `.claude/skills/write-post/SKILL.md` — 프로젝트를 읽고 글을 자동 작성하는 절차. 글 생성 요청은 이 스킬을 따른다.
 

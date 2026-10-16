@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { PostList } from "@/components/PostList";
 import { Sidebar } from "@/components/Sidebar";
 import { getAllPosts, getAllTags } from "@/lib/posts";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -13,11 +14,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/tags/[tag]">): Promise<Metadata> {
   const tag = decodeURIComponent((await params).tag);
   if (!getAllTags().some((t) => t.tag === tag)) return { title: "태그를 찾을 수 없어요", robots: { index: false } };
-  return {
+  const posts = getAllPosts().filter((p) => p.tags.includes(tag));
+  return pageMeta({
     title: `#${tag} 태그 글`,
-    description: `${site.name}에서 '${tag}' 태그가 붙은 글 모음입니다.`,
-    alternates: { canonical: `/tags/${encodeURIComponent(tag)}` },
-  };
+    description: `${site.name}의 #${tag} 글 ${posts.length}편: ${posts.slice(0, 3).map((p) => p.title).join(", ")}`,
+    path: `/tags/${encodeURIComponent(tag)}`,
+  });
 }
 
 export default function TagPage({ params }: PageProps<"/tags/[tag]">) {
@@ -37,7 +39,7 @@ async function TagPosts({ params }: { params: Promise<{ tag: string }> }) {
       <section>
         <h1 className="font-display text-3xl">#{tag}</h1>
         <p className="mt-1 text-muted text-sm">{posts.length}개의 기록</p>
-        <PostList posts={posts} />
+        <PostList posts={posts} heading="h2" />
       </section>
       <Sidebar />
     </div>

@@ -2,7 +2,7 @@ import { getAllPosts, getPost } from "@/lib/posts";
 import { ogImage, ogSize } from "@/lib/og";
 import { site } from "@/lib/site";
 
-export const alt = site.name;
+export const alt = `${site.name} 글 제목과 마스코트가 담긴 미리보기 이미지`;
 export const size = ogSize;
 export const contentType = "image/png";
 

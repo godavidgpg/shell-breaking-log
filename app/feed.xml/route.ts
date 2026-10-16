@@ -4,7 +4,8 @@ import { site } from "@/lib/site";
 const esc = (s: string) => s.replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[c]!);
 
 export function GET() {
-  const items = getAllPosts()
+  const all = getAllPosts();
+  const items = all
     .slice(0, 30)
     .map(
       (p) => `
@@ -25,6 +26,7 @@ export function GET() {
     <link>${site.url}</link>
     <description>${esc(site.description)}</description>
     <language>ko</language>
+    <lastBuildDate>${new Date(all[0]?.updated ?? all[0]?.date ?? "2026-01-01").toUTCString()}</lastBuildDate>
     <atom:link href="${site.url}/feed.xml" rel="self" type="application/rss+xml" />${items}
   </channel>
 </rss>`;
