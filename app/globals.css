@@ -813,8 +813,10 @@ input {
      Order: (curtain, first visit only) → headline words land one by one → the slot rolls to its word →
      the marker sweeps → the slides fan out → the text below rises. --intro-delay shifts everything
      behind the curtain when it plays. */
+  /* The curtain is gone at 1.75s (1s wait + 0.75s lift). The headline starts just before that, so the rolling word
+     (headline + 0.3s) begins the moment the headline is in full view. */
   html[data-intro="play"] {
-    --intro-delay: 1.15s;
+    --intro-delay: 1.45s;
   }
   html[data-intro="play"] .curtain {
     display: grid;
