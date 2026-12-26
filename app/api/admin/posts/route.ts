@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
-import { serializePost } from "@/lib/posts";
+import { getPost, serializePost } from "@/lib/posts";
 import { site } from "@/lib/site";
 import { deletePost, savePost } from "@/lib/storage";
 
@@ -28,6 +28,8 @@ export async function POST(request: NextRequest) {
     cover: b.cover ? String(b.cover) : undefined,
     project: b.project ? String(b.project) : undefined,
     draft: Boolean(b.draft),
+    // The editor does not know about card slides; keep the ones already in the file.
+    cards: getPost(slug)?.cards,
     content: String(b.content ?? ""),
   });
   try {

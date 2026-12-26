@@ -1,5 +1,4 @@
 import { ImageResponse } from "next/og";
-import { Mascot } from "@/components/Mascot";
 import { site } from "./site";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -25,20 +24,18 @@ export async function ogImage({ title, subtitle, kicker }: { title: string; subt
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "linear-gradient(135deg, #e4eef9 0%, #fbfaf6 60%, #fdf1d6 100%)",
-          padding: 64,
+          background: "#ffffff",
+          padding: 72,
           fontFamily: "Noto Sans KR",
-          color: "#1b2a3a",
+          color: "#0b0b0c",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
-          <div style={{ display: "flex", fontSize: 28, color: "#2b5c9e" }}>{kicker ?? site.name}</div>
-          <div style={{ display: "flex", fontSize: title.length > 30 ? 56 : 68, fontWeight: 700, lineHeight: 1.25, maxWidth: 820 }}>{title}</div>
-          <div style={{ display: "flex", fontSize: 28, color: "#5f6b7a" }}>{subtitle ?? site.tagline}</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#0b0b0c" }}>{kicker ?? site.name}</div>
+          <div style={{ display: "flex", fontSize: title.length > 30 ? 56 : 68, fontWeight: 700, lineHeight: 1.22, letterSpacing: -2, maxWidth: 980 }}>{title}</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#62666d" }}>{subtitle ?? site.tagline}</div>
         </div>
-        <div style={{ display: "flex", alignItems: "flex-end" }}>
-          <Mascot size={300} title="" svgOnly />
-        </div>
+        <div style={{ display: "flex", width: 12, alignSelf: "stretch", background: "#1d4ed8" }} />
       </div>
     ),
     { ...ogSize, fonts: [{ name: "Noto Sans KR", data: font, weight: 700, style: "normal" }] },

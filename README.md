@@ -1,6 +1,10 @@
-# 거북왕의 껍질깨기 기록
+# David's Tech Blog
 
-게임·기획을 좋아하는 AI 입문자의 기술 블로그. Next.js 16 + 마크다운 + Vercel.
+직접 만든 웹 게임을 올리고, 만든 과정을 카드뉴스와 글로 정리하는 기술 블로그. Next.js 16 + 마크다운 + Vercel.
+
+- `/` 소개, 지금 할 수 있는 게임, 글 목록
+- `/play`, `/play/<게임>` 브라우저에서 바로 하는 게임 (광고·결제 없음)
+- `/posts/<slug>` 글. 카드 글은 본문 위에 넘겨 보는 카드가 붙는다
 
 ## 로컬 실행
 
@@ -30,6 +34,52 @@ project: https://... # 선택
 draft: true          # 선택, 공개 안 함
 ---
 ```
+
+## 카드 글
+
+frontmatter에 `cards:`를 넣으면 카드 글이 된다. 카드 한 장은 이렇게 쓴다(전체 예시는 `content/posts/buljang-defense-making.md`).
+
+```yaml
+cards:
+  - layout: cover        # cover | shot | wide | text | list | stat | end
+    title: "첫 줄\n둘째 줄"   # \n 으로 줄을 직접 나눈다. **이렇게** 감싸면 형광펜 표시
+    body: 제목 아래 한두 문장
+    image: /cards/<slug>/그림.png   # public/ 아래 경로
+    alt: 그림 설명
+    note: 출처나 단서 (작은 글씨)
+    why: 이 그림을 왜 이 자리에 두는지 (화면에는 안 나옴)
+```
+
+| layout | 모양 |
+| --- | --- |
+| `cover` | 검은 바탕, 큰 제목, 아래쪽에 그림 |
+| `shot` | 제목 아래에 휴대폰 화면 캡처 |
+| `wide` | 제목 아래에 가로로 꽉 찬 그림 |
+| `text` | 제목과 문단 |
+| `list` | `items`의 `label`/`text`를 표로 |
+| `stat` | `items`의 `text`(숫자)를 크게, `label`을 작게 |
+| `end` | 파란 바탕, `href`로 가는 단추(`cta`) |
+
+카드를 인스타그램용 이미지(1080×1350)로 뽑으려면 사이트를 띄운 채로:
+
+```bash
+node scripts/export-cards.mjs <slug>     # exports/<slug>/01.png ...  + 홈 카드 부채용 public/media/cards/<slug>/NN.jpg
+```
+
+올리는 일은 직접 하거나 공식 API로만 한다.
+
+## 게임 올리기
+
+1. 게임을 빌드한다(상대 경로로 열리는 정적 파일이어야 한다. Vite라면 `base: './'`).
+2. `node scripts/sync-game.mjs <slug> <dist 폴더>` 로 `public/games/<slug>/`에 복사한다.
+3. `lib/games.ts`에 제목, 소개, 표지 그림, 하는 법을 적는다.
+4. (선택) 표지에서 돌릴 짧은 플레이 영상을 `public/media/<slug>-loop.mp4`로 넣고 `clip`에 경로를 적는다. 소리 없이, 표지와 같은 비율, 1MB 안쪽.
+
+불장 디펜스를 고쳤을 때: `node scripts/sync-game.mjs buljang-defense ../buljang-defense/dist`
+
+## 프로필 링크
+
+LinkedIn 주소는 `lib/site.ts`의 `linkedin` 기본값에 넣거나 환경 변수 `NEXT_PUBLIC_AUTHOR_LINKEDIN`으로 준다. 비어 있으면 링크가 나오지 않는다.
 
 ## SEO 검사 / 보정
 

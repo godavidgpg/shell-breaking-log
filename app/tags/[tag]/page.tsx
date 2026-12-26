@@ -35,9 +35,9 @@ async function TagPosts({ params }: { params: Promise<{ tag: string }> }) {
   const posts = getAllPosts().filter((p) => p.tags.includes(tag));
   if (posts.length === 0) notFound();
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-16">
       <section>
-        <h1 className="font-display text-3xl">#{tag}</h1>
+        <h1 className="text-4xl font-bold tracking-[-0.035em]">#{tag}</h1>
         <p className="mt-1 text-muted text-sm">{posts.length}개의 기록</p>
         <PostList posts={posts} heading="h2" />
       </section>

@@ -37,9 +37,9 @@ async function CategoryPosts({ params }: { params: Promise<{ category: string }>
   if (!(site.categories as readonly string[]).includes(category)) notFound();
   const posts = getAllPosts().filter((p) => p.category === category);
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-16">
       <section>
-        <h1 className="font-display text-3xl">{category}</h1>
+        <h1 className="text-4xl font-bold tracking-[-0.035em]">{category}</h1>
         <p className="mt-1 text-muted text-sm">{posts.length}개의 기록</p>
         <PostList posts={posts} heading="h2" />
       </section>

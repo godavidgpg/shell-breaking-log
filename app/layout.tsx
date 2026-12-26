@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
-import { Noto_Sans_KR, Jua, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import Link from "next/link";
-import { Mascot } from "@/components/Mascot";
+import { ArrowUpRight, Search } from "@/components/Icons";
 import { personId } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { profileLinks, site } from "@/lib/site";
+// Pretendard (SIL OFL), self-hosted from the npm package and split by unicode-range so a page only downloads the glyph groups it uses.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
-
-const notoSansKr = Noto_Sans_KR({
-  variable: "--font-noto-sans-kr",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
-
-const jua = Jua({ variable: "--font-jua", subsets: ["latin"], weight: "400", display: "swap" });
 
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
@@ -40,53 +33,61 @@ const websiteJsonLd = {
   author: { "@type": "Person", "@id": personId, name: site.author.name, url: `${site.url}/about` },
 };
 
+// html[data-intro="play"] is what the curtain and the hero's delays key off (see "Opening" in globals.css).
+const introScript = `try{if(location.pathname==="/"&&!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.intro="play";sessionStorage.setItem("intro","1")}}catch(e){}`;
+
+const nav = [
+  { href: "/#writing", label: "글" },
+  { href: "/play", label: "플레이" },
+  { href: "/about", label: "소개" },
+];
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${notoSansKr.variable} ${jua.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="ko" data-scroll-behavior="smooth" className={`${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
+        {/* Decides before the first paint whether the home page opens with its curtain: once per browser session, never with "reduce motion". */}
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }} />
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-card focus:px-3 focus:py-2 focus:rounded">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-bg focus:px-3 focus:py-2 focus:rounded">
           본문으로 건너뛰기
         </a>
-        <header className="border-b border-border bg-card/80 backdrop-blur sticky top-0 z-40">
-          <div className="mx-auto max-w-6xl px-4">
-            <div className="flex items-center justify-between gap-4 py-3">
-              <Link href="/" className="flex items-center gap-2 min-w-0" aria-label={`${site.name} 홈`}>
-                <Mascot size={40} />
-                <span className="font-display text-xl sm:text-2xl text-primary truncate">{site.name}</span>
-              </Link>
-              <form action="/search" className="hidden sm:flex items-center" role="search">
-                <label htmlFor="q" className="sr-only">검색</label>
-                <input
-                  id="q"
-                  name="q"
-                  type="search"
-                  placeholder="검색"
-                  className="w-44 rounded-full border border-border bg-bg px-4 py-1.5 text-sm outline-none focus:border-primary"
-                />
-              </form>
-            </div>
-            <nav aria-label="카테고리" className="-mx-4 px-4 overflow-x-auto">
-              <ul className="flex gap-1 pb-2 text-sm font-medium whitespace-nowrap">
-                <li><Link href="/" className="inline-block rounded-full px-3 py-1 hover:bg-primary-soft">전체</Link></li>
-                {site.categories.map((c) => (
-                  <li key={c}>
-                    <Link href={`/category/${encodeURIComponent(c)}`} className="inline-block rounded-full px-3 py-1 hover:bg-primary-soft">{c}</Link>
+        <header className="site-header sticky top-0 z-40 border-b border-border bg-bg">
+          <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-5">
+            <Link href="/" className="shrink-0 text-[15px] font-semibold tracking-tight" aria-label={`${site.name} 홈`}>
+              {site.name}
+            </Link>
+            <nav aria-label="주 메뉴">
+              <ul className="flex items-center text-sm text-muted">
+                {nav.map((n) => (
+                  <li key={n.href}>
+                    <Link href={n.href} className="inline-block px-2.5 py-2 transition-colors hover:text-fg sm:px-3">{n.label}</Link>
                   </li>
                 ))}
-                <li><Link href="/about" className="inline-block rounded-full px-3 py-1 hover:bg-primary-soft">소개</Link></li>
+                <li>
+                  <Link href="/search" aria-label="검색" className="ml-1 grid h-9 w-9 place-items-center text-base transition-colors hover:text-fg">
+                    <Search />
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>
         </header>
-        <main id="main" className="flex-1 w-full mx-auto max-w-6xl px-4 py-8">{children}</main>
-        <footer className="border-t border-border mt-12">
-          <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-            <p>© {buildYear} {site.author.name}. {site.tagline}</p>
-            <ul className="flex gap-4">
-              <li><a href={site.author.github} target="_blank" rel="noopener noreferrer me">GitHub</a></li>
-              <li><a href="/feed.xml">RSS</a></li>
-              <li><Link href="/about">소개</Link></li>
+        <main id="main" className="flex-1 w-full mx-auto max-w-5xl px-5 py-10 sm:py-16">{children}</main>
+        <footer className="border-t border-border">
+          <div className="mx-auto max-w-5xl px-5 py-8 text-sm text-muted flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {buildYear} {site.author.name}</p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {profileLinks.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer me" className="inline-flex items-center gap-1 transition-colors hover:text-fg">
+                    {l.label}
+                    <ArrowUpRight />
+                  </a>
+                </li>
+              ))}
+              <li><a href="/feed.xml" className="transition-colors hover:text-fg">RSS</a></li>
+              <li><Link href="/about" className="transition-colors hover:text-fg">소개</Link></li>
             </ul>
           </div>
         </footer>

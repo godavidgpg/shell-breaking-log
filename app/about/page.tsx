@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Avatar } from "@/components/Avatar";
 import { JsonLd } from "@/components/JsonLd";
 import { Mascot } from "@/components/Mascot";
+import { games } from "@/lib/games";
+import { profilePhoto } from "@/lib/profile";
 import { pageMeta, personId } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { profileLinks, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "소개",
-  description: `${site.author.name}은 누구인가요? ${site.name}을 쓰는 사람과 마스코트, 블로그를 만든 이유를 소개합니다.`,
+  description: `${site.name}를 쓰는 ${site.author.name}는 누구인지, 무엇을 만들고 무엇을 기록하는지, 마스코트 ${site.author.nickname}은 왜 거북이인지 소개합니다.`,
   path: "/about",
 });
 
@@ -18,38 +21,53 @@ const profileJsonLd = {
     "@type": "Person",
     "@id": personId,
     name: site.author.name,
-    image: `${site.url}/opengraph-image`,
+    alternateName: site.author.nickname,
+    image: `${site.url}${profilePhoto() ?? "/opengraph-image"}`,
     description: site.author.bio,
     url: `${site.url}/about`,
-    sameAs: [site.author.github],
+    sameAs: profileLinks.map((l) => l.href),
     knowsAbout: ["게임 기획", "AI", "LLM 애플리케이션", "Next.js"],
   },
 };
 
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-3xl">
+    <article className="mx-auto max-w-[44rem]">
       <JsonLd data={profileJsonLd} />
-      <div className="flex flex-col sm:flex-row items-center gap-6">
-        <Mascot size={180} />
-        <div>
-          <h1 className="font-display text-3xl text-primary">{site.author.name}은 누구인가요?</h1>
-          <p className="mt-3 text-lg">{site.author.bio}</p>
+      <Avatar size={112} className="mb-7" />
+      <h1 className="text-4xl font-bold tracking-[-0.035em] sm:text-5xl">소개</h1>
+      <p className="mt-6 text-lg leading-relaxed text-muted">{site.author.bio}</p>
+      <div className="prose mt-12">
+        <h2>이 블로그는 무엇을 올리나요?</h2>
+        <p>
+          두 가지입니다. 하나는 직접 만든 웹 게임이고, <Link href="/play">플레이</Link>에서 설치 없이 바로 해 볼 수 있습니다.
+          다른 하나는 그 게임을 만든 과정입니다. 중간에 막혔던 지점과 배운 것을 넘겨 보는 카드와 글로 남깁니다.
+          전문가의 정답이 아니라 초보의 과정을 그대로 적는 것이 목표라서, 틀린 부분이 있으면 나중에 글 상단에 수정
+          이력을 남깁니다.
+        </p>
+        <h2>지금 할 수 있는 게임은 무엇인가요?</h2>
+        <ul>
+          {games.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/play/${g.slug}`}>{g.title}</Link>: {g.tagline}
+            </li>
+          ))}
+        </ul>
+        <h2>AI는 어디까지 쓰나요?</h2>
+        <p>
+          많이 씁니다. 게임의 코드와 그림은 AI 코딩 도구가 만들고, 저는 무엇을 만들지 정하고 직접 해 보고 고칠 곳을
+          짚습니다. 어느 부분을 누가 했는지는 글마다 적습니다.
+        </p>
+        <h2>마스코트는 왜 거북이인가요?</h2>
+        <div className="flex items-center gap-5">
+          <div className="shrink-0">
+            <Mascot size={96} />
+          </div>
+          <p>
+            이 블로그의 옛 이름은 &lsquo;{site.author.nickname}의 껍질깨기 기록&rsquo;이었습니다. 느리지만 꾸준히, 그리고 언젠가는
+            껍질을 깨고 나오는 모습이 저와 닮아서 고른 이름입니다. 등껍질에 난 금은 오늘 하나 더 배운 흔적입니다.
+          </p>
         </div>
-      </div>
-      <div className="prose mt-10">
-        <h2>이 블로그는 무엇을 기록하나요?</h2>
-        <p>
-          게임을 사랑하고 기획을 좋아하는 AI 입문자가 직접 만들어 본 프로젝트, 중간에 막혔던 지점, 그리고
-          배운 것을 남깁니다. 전문가의 정답이 아니라 초보의 과정을 그대로 적는 것이 목표입니다. 그래서
-          틀린 부분이 있으면 나중에 글 상단에 수정 이력을 남깁니다.
-        </p>
-        <h2>왜 거북이인가요?</h2>
-        <p>
-          느리지만 꾸준히, 그리고 언젠가는 껍질을 깨고 나오는 모습이 지금의 저와 닮아서입니다. 마스코트
-          거북이는 포니테일과 타원 안경을 쓰고 게임 패드를 쥐고 있는데, 등껍질에 난 금은 오늘 하나 더 배운
-          흔적입니다.
-        </p>
         <h2>어떤 주제를 다루나요?</h2>
         <ul>
           {site.categories.map((c) => (
@@ -59,9 +77,13 @@ export default function AboutPage() {
           ))}
         </ul>
         <h2>연락처</h2>
-        <p>
-          GitHub: <a href={site.author.github} target="_blank" rel="noopener noreferrer me">{site.author.github}</a>
-        </p>
+        <ul>
+          {profileLinks.map((l) => (
+            <li key={l.label}>
+              {l.label}: <a href={l.href} target="_blank" rel="noopener noreferrer me">{l.href.replace(/^https?:\/\/(www\.)?/, "")}</a>
+            </li>
+          ))}
+        </ul>
       </div>
     </article>
   );

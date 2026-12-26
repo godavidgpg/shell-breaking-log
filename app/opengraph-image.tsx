@@ -6,5 +6,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage({ title: site.name, subtitle: site.tagline, kicker: `${site.author.name}의 기술 블로그` });
+  return ogImage({ title: "게임을 만들고, 만든 과정을 기록합니다.", subtitle: site.tagline, kicker: site.name });
 }

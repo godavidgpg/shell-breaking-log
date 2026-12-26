@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
+import { Avatar } from "@/components/Avatar";
+import { CardDeck } from "@/components/CardDeck";
+import { ArrowUpRight } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Markdown } from "@/components/Markdown";
-import { Mascot } from "@/components/Mascot";
 import { formatDate, PostList } from "@/components/PostList";
 import { getAllPosts, getPost, readingMinutes } from "@/lib/posts";
 import { isoDate, pageMeta, personId } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { profileLinks, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -80,72 +82,83 @@ async function PostArticle({ params }: { params: Promise<{ slug: string }> }) {
   };
 
   return (
-    <article className="mx-auto max-w-3xl">
+    <article className="mx-auto max-w-[44rem]">
       <JsonLd data={articleJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
+      <div className="read-progress" aria-hidden="true" />
       <nav aria-label="현재 위치" className="text-sm text-muted">
         <ol className="flex gap-1.5 flex-wrap">
-          <li><Link href="/" className="hover:text-primary">홈</Link></li>
-          <li aria-hidden="true">›</li>
-          <li><Link href={`/category/${encodeURIComponent(post.category)}`} className="hover:text-primary">{post.category}</Link></li>
+          <li><Link href="/" className="transition-colors hover:text-fg">글</Link></li>
+          <li aria-hidden="true">/</li>
+          <li><Link href={`/category/${encodeURIComponent(post.category)}`} className="transition-colors hover:text-fg">{post.category}</Link></li>
         </ol>
       </nav>
       <header className="mt-4">
-        <h1 className="text-3xl sm:text-4xl font-bold leading-tight">{post.title}</h1>
-        <p className="mt-3 text-lg text-muted">{post.description}</p>
-        <div className="mt-4 flex items-center gap-3 text-sm text-muted">
-          <Mascot size={36} title="" />
-          <div>
-            <Link href="/about" className="font-medium text-fg hover:text-primary" rel="author">{site.author.name}</Link>
-            <p>
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
-              {post.updated && post.updated !== post.date && (
-                <> · 수정 <time dateTime={post.updated}>{formatDate(post.updated)}</time></>
-              )}
-              {" · "}약 {readingMinutes(post.content)}분
-            </p>
-          </div>
-        </div>
+        <ViewTransition name={`post-title-${post.slug}`} share="text-morph" default="none">
+          <h1 className="w-fit text-[2rem] font-bold leading-[1.22] tracking-[-0.03em] sm:text-[2.6rem]">{post.title}</h1>
+        </ViewTransition>
+        <p className="mt-4 text-lg leading-relaxed text-muted">{post.description}</p>
+        <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+          <Link href="/about" className="font-medium text-fg transition-colors hover:text-primary" rel="author">{site.author.name}</Link>
+          <span aria-hidden="true">·</span>
+          <time dateTime={post.date} className="font-mono text-[0.8rem] tabular-nums">{formatDate(post.date)}</time>
+          {post.updated && post.updated !== post.date && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>수정 <time dateTime={post.updated} className="font-mono text-[0.8rem] tabular-nums">{formatDate(post.updated)}</time></span>
+            </>
+          )}
+          <span aria-hidden="true">·</span>
+          <span>{post.cards ? `카드 ${post.cards.length}장 + ` : ""}읽는 데 약 {readingMinutes(post.content)}분</span>
+        </p>
       </header>
-      {post.cover && (
+      {post.cards && <CardDeck cards={post.cards} title={post.title} />}
+      {post.cover && !post.cards && (
         // eslint-disable-next-line @next/next/no-img-element -- remote cover with unknown dimensions
-        <img src={post.cover} alt={post.title} className="mt-6 w-full rounded-2xl border border-border" width={1200} height={630} fetchPriority="high" />
+        <img src={post.cover} alt={post.title} className="mt-8 w-full rounded-xl border border-border" width={1200} height={630} fetchPriority="high" />
       )}
-      <div className="prose mt-8">
+      <div className="prose mt-10">
         <Markdown content={post.content} />
       </div>
-      <footer className="mt-10 space-y-6">
+      <footer className="mt-14 space-y-8">
         {post.project && (
-          <p className="rounded-xl bg-accent-soft px-4 py-3 text-sm">
-            🎮 이 글의 프로젝트: <a href={post.project} target="_blank" rel="noopener noreferrer" className="font-medium underline">{post.project}</a>
+          <p className="rounded-xl border border-border bg-card px-4 py-3 text-sm">
+            이 글의 프로젝트: <a href={post.project} {...(/^https?:/.test(post.project) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="font-medium underline underline-offset-4">{post.project}</a>
           </p>
         )}
         {post.tags.length > 0 && (
           <ul className="flex flex-wrap gap-1.5 text-sm" aria-label="태그">
             {post.tags.map((t) => (
               <li key={t}>
-                <Link href={`/tags/${encodeURIComponent(t)}`} className="inline-block rounded-full bg-primary-soft px-3 py-1 text-primary hover:underline">#{t}</Link>
+                <Link href={`/tags/${encodeURIComponent(t)}`} className="inline-block rounded-full border border-border px-3 py-1 text-muted transition-colors hover:border-fg hover:text-fg">#{t}</Link>
               </li>
             ))}
           </ul>
         )}
-        <section className="rounded-2xl border border-border bg-card p-5 flex gap-4 items-start">
-          <Mascot size={64} />
-          <div>
-            <p className="font-display text-lg text-primary">{site.author.name}</p>
-            <p className="text-sm text-muted mt-1">{site.author.bio}</p>
-            <a href={site.author.github} target="_blank" rel="noopener noreferrer me" className="text-sm text-primary hover:underline mt-2 inline-block">GitHub →</a>
-          </div>
+        <section className="border-t border-border pt-6" aria-label="글쓴이">
+          <Avatar size={56} className="mb-4" />
+          <p className="font-semibold">{site.author.name}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">{site.author.bio}</p>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            {profileLinks.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} target="_blank" rel="noopener noreferrer me" className="inline-flex items-center gap-1 text-muted transition-colors hover:text-fg">
+                  {l.label}
+                  <ArrowUpRight />
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
         <nav aria-label="이전/다음 글" className="grid sm:grid-cols-2 gap-3 text-sm">
           {older ? (
-            <Link href={`/posts/${older.slug}`} className="rounded-xl border border-border p-4 hover:border-primary">
+            <Link href={`/posts/${older.slug}`} className="rounded-xl border border-border p-4 transition-colors hover:border-fg">
               <span className="text-muted">← 이전 글</span>
               <span className="block mt-1 font-medium">{older.title}</span>
             </Link>
           ) : <span />}
           {newer && (
-            <Link href={`/posts/${newer.slug}`} className="rounded-xl border border-border p-4 hover:border-primary sm:text-right">
+            <Link href={`/posts/${newer.slug}`} className="rounded-xl border border-border p-4 transition-colors hover:border-fg sm:text-right">
               <span className="text-muted">다음 글 →</span>
               <span className="block mt-1 font-medium">{newer.title}</span>
             </Link>
@@ -153,7 +166,7 @@ async function PostArticle({ params }: { params: Promise<{ slug: string }> }) {
         </nav>
         {related.length > 0 && (
           <section>
-            <h2 className="font-display text-xl">함께 읽으면 좋은 글</h2>
+            <h2 className="text-xl font-semibold">함께 읽으면 좋은 글</h2>
             <PostList posts={related} />
           </section>
         )}

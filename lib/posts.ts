@@ -4,6 +4,26 @@ import matter from "gray-matter";
 
 export const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
+/**
+ * One slide of a card-news post (4:5). Text fields accept **double asterisks** to mark a highlight.
+ * `why` records the reason for the picture and its place; it is never rendered.
+ */
+export type Card = {
+  layout: "cover" | "shot" | "wide" | "text" | "list" | "stat" | "end";
+  title: string;
+  body?: string;
+  image?: string;
+  alt?: string;
+  /** Small line under the picture or at the foot of the text: source, caveat. */
+  note?: string;
+  /** list: label + text rows. stat: value + label cells. */
+  items?: { label: string; text: string }[];
+  /** end: where the button goes. */
+  href?: string;
+  cta?: string;
+  why?: string;
+};
+
 export type PostMeta = {
   slug: string;
   title: string;
@@ -15,6 +35,8 @@ export type PostMeta = {
   cover?: string;
   project?: string; // URL of the project the post is about
   draft: boolean;
+  /** Card-news slides shown above the body. Present = the post is a card post. */
+  cards?: Card[];
 };
 
 export type Post = PostMeta & { content: string };
@@ -34,8 +56,30 @@ export function parsePost(slug: string, raw: string): Post {
     cover: data.cover ? String(data.cover) : undefined,
     project: data.project ? String(data.project) : undefined,
     draft: Boolean(data.draft),
+    cards: parseCards(data.cards),
     content,
   };
+}
+
+const LAYOUTS = ["cover", "shot", "wide", "text", "list", "stat", "end"] as const;
+
+function parseCards(v: unknown): Card[] | undefined {
+  if (!Array.isArray(v) || v.length === 0) return undefined;
+  const str = (x: unknown) => (x == null || x === "" ? undefined : String(x));
+  return v.map((c: Record<string, unknown>) => ({
+    layout: LAYOUTS.includes(c.layout as Card["layout"]) ? (c.layout as Card["layout"]) : "text",
+    title: String(c.title ?? ""),
+    body: str(c.body),
+    image: str(c.image),
+    alt: str(c.alt),
+    note: str(c.note),
+    items: Array.isArray(c.items)
+      ? c.items.map((i: Record<string, unknown>) => ({ label: String(i.label ?? ""), text: String(i.text ?? "") }))
+      : undefined,
+    href: str(c.href),
+    cta: str(c.cta),
+    why: str(c.why),
+  }));
 }
 
 export function getPost(slug: string): Post | null {
@@ -78,5 +122,7 @@ export function serializePost(p: Omit<Post, "slug">): string {
   if (p.cover) data.cover = p.cover;
   if (p.project) data.project = p.project;
   if (p.draft) data.draft = true;
+  // gray-matter's YAML dumper rejects undefined, so drop the unset fields of each card.
+  if (p.cards?.length) data.cards = p.cards.map((c) => Object.fromEntries(Object.entries(c).filter(([, v]) => v !== undefined)));
   return matter.stringify(p.content.replace(/^\n+/, ""), data);
 }

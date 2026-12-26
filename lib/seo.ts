@@ -19,9 +19,13 @@ export function pageMeta(o: {
   type?: "website" | "article";
   absoluteTitle?: boolean;
   noindex?: boolean;
+  /** Share picture for this page. Posts draw their own (opengraph-image file); everything else falls back to the site picture. */
+  image?: string;
   article?: { publishedTime: string; modifiedTime: string; tags: string[]; cover?: string };
 }): Metadata {
   const ogTitle = o.title;
+  // Next.js replaces the whole openGraph object per page, which drops the inherited picture. Put one back.
+  const images = o.article ? (o.article.cover ? [o.article.cover] : undefined) : [o.image ?? "/opengraph-image"];
   return {
     title: o.absoluteTitle ? { absolute: o.title } : o.title,
     description: o.description,
@@ -40,10 +44,10 @@ export function pageMeta(o: {
             modifiedTime: isoDate(o.article.modifiedTime),
             authors: [site.author.name],
             tags: o.article.tags,
-            ...(o.article.cover ? { images: [o.article.cover] } : {}),
           }
         : {}),
+      ...(images ? { images } : {}),
     },
-    twitter: { card: "summary_large_image", title: ogTitle, description: o.description },
+    twitter: { card: "summary_large_image", title: ogTitle, description: o.description, ...(images ? { images } : {}) },
   };
 }

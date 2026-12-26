@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Built game bundles copied in by scripts/sync-game.mjs.
+    "public/games/**",
   ]),
 ]);
 

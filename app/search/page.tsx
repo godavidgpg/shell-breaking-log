@@ -20,12 +20,12 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
-    <section className="mx-auto max-w-3xl">
-      <h1 className="font-display text-3xl">검색</h1>
+    <section className="mx-auto max-w-[44rem]">
+      <h1 className="text-4xl font-bold tracking-[-0.035em]">검색</h1>
       <form action="/search" role="search" className="mt-4 flex gap-2">
         <label htmlFor="search-q" className="sr-only">검색어</label>
-        <input id="search-q" name="q" type="search" placeholder="제목, 내용, 태그로 검색" className="flex-1 rounded-xl border border-border bg-card px-4 py-2 outline-none focus:border-primary" />
-        <button type="submit" className="rounded-xl bg-primary px-4 py-2 text-white font-medium">검색</button>
+        <input id="search-q" name="q" type="search" placeholder="제목, 내용, 태그로 검색" className="flex-1 rounded-full border border-border bg-bg px-4 h-10 focus:border-fg" />
+        <button type="submit" className="btn">검색</button>
       </form>
       <Suspense fallback={<p className="mt-1 text-muted text-sm">검색 중...</p>}>
         <Results searchParams={searchParams} />
