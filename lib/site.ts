@@ -32,7 +32,7 @@ export const site = {
    */
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION ?? "",
-    naver: "",
+    naver: "dcfb7d172ffa0c9d2ccb0254443ce16c174c0ab5",
   },
   /** IndexNow key. The same text is served at /<key>.txt, which is how Bing and Naver know the submitter owns the site. */
   indexNowKey: "b912de1bc3896aad851f740f10034226",
