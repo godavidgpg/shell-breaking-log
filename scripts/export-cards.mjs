@@ -1,8 +1,7 @@
 /**
- * Saves a card post's slides as 1080×1350 PNGs (the Instagram 4:5 size) in exports/<slug>/.
+ * Saves a card post's slides as 1080×1350 PNGs in exports/<slug>/.
  * Usage: node scripts/export-cards.mjs <slug> [site address, default http://localhost:3000]
  * The site must be running (npm run dev, or npm run build && npm start). Uses the installed Chrome.
- * Uploading the images is done by hand or through the official API; this script only makes files.
  * It also writes small copies (480×600 JPEG) to public/media/cards/<slug>/ for the fan on the home page.
  */
 import fs from "node:fs";

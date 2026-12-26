@@ -9,7 +9,7 @@
 - `lib/games.ts` — 플레이 페이지에 올리는 게임 목록. 빌드 파일은 `public/games/<slug>/`에 있고 `scripts/sync-game.mjs`로 복사한다.
 - `app/play/*` — 게임 목록과 게임 페이지. 넓은 화면은 휴대폰 틀 안의 iframe, 휴대폰은 전체 화면 링크.
 - `components/CardDeck.tsx`, `components/DeckNav.tsx` — 카드 덱. 카드 안의 크기는 전부 `cqw`(카드 폭의 1%)라서 같은 마크업이 화면에서는 4:5 카드, 내보내면 1080×1350 이미지가 된다. 스타일은 `app/globals.css`의 "Card-news deck" 아래.
-- `scripts/export-cards.mjs` — 카드 글의 카드를 `exports/<slug>/01.png…`로 저장(인스타그램 4:5 크기). 같이 `public/media/cards/<slug>/NN.jpg`(480×600)도 만든다. 홈 첫 화면의 카드 부채가 이 작은 그림을 쓴다.
+- `scripts/export-cards.mjs` — 카드 글의 카드를 그림으로 저장한다. `public/media/cards/<slug>/NN.jpg`(480×600)는 홈 첫 화면의 카드 부채가 쓰고, `exports/<slug>/01.png…`(1080×1350)는 필요할 때 쓰는 큰 그림이다. 카드 글을 고치면 다시 돌린다.
 - `lib/profile.ts`, `components/Avatar.tsx` — 글쓴이 사진. `public/photos/profile.jpg`(또는 .jpeg/.png/.webp)가 있으면 홈 첫 화면, 소개, 글 아래 글쓴이 상자에 뜨고, 없으면 아무것도 그리지 않는다.
 - `lib/site.ts`의 `siteUrl()` — 운영 빌드에서는 주소가 절대 localhost가 되지 않는다(환경 변수에 localhost가 들어 있어도 무시하고 Vercel 운영 도메인, 그다음 `PRODUCTION_URL`을 쓴다). 도메인을 바꾸면 `PRODUCTION_URL`도 바꾼다.
 - `lib/seo.ts`의 `pageMeta()` — 페이지마다 canonical·OG를 통째로 만든다. 공유 이미지는 `image`로 주고, 안 주면 사이트 기본 그림(`/opengraph-image`)이 들어간다. 글은 자기 `opengraph-image`를 쓴다.
@@ -35,7 +35,7 @@
 - 실제로 있었던 일과 확인한 숫자만 쓴다. AI가 한 일과 사람이 한 일을 나눠 적는다.
 - 카드마다 `why`에 그 그림을 왜 그 자리에 두는지 적는다(화면에는 나오지 않는다).
 - 그림은 직접 만든 게임의 실제 화면만 쓴다. 남의 사진·로고를 쓰면 출처를 적는다. 실사처럼 보이는 AI 이미지는 쓰지 않는다.
-- 인스타그램에는 사람이 직접 올리거나 공식 API로만 올린다. 브라우저 자동화 로그인, 자동 팔로우·댓글·DM은 만들지 않는다.
+- 인스타그램에는 올리지 않는다(2026-12-26 사용자 결정). 카드는 블로그 글 안에서만 쓴다.
 - 올리는 게임에는 광고와 결제를 넣지 않는다(비영리라서 등급분류 없이 공개한 것이다).
 
 ## 명령

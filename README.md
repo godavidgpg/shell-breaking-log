@@ -60,7 +60,7 @@ cards:
 | `stat` | `items`의 `text`(숫자)를 크게, `label`을 작게 |
 | `end` | 파란 바탕, `href`로 가는 단추(`cta`) |
 
-카드를 인스타그램용 이미지(1080×1350)로 뽑으려면 사이트를 띄운 채로:
+카드를 이미지로 뽑으려면(홈 카드 부채용 작은 그림 포함) 사이트를 띄운 채로:
 
 ```bash
 node scripts/export-cards.mjs <slug>     # exports/<slug>/01.png ...  + 홈 카드 부채용 public/media/cards/<slug>/NN.jpg
