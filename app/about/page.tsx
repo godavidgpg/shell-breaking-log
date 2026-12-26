@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
+import { Follow } from "@/components/Follow";
 import { JsonLd } from "@/components/JsonLd";
 import { Mascot } from "@/components/Mascot";
 import { games } from "@/lib/games";
@@ -9,8 +10,10 @@ import { pageMeta, personId } from "@/lib/seo";
 import { profileLinks, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "소개",
-  description: `${site.name}를 쓰는 ${site.author.name}는 누구인지, 무엇을 만들고 무엇을 기록하는지, 마스코트 ${site.author.nickname}은 왜 거북이인지 소개합니다.`,
+  // The name people search for goes first; the template's "| David Go" suffix would only repeat it.
+  title: `${site.author.name}(${site.author.nameKo}) 소개 | ${site.name}`,
+  absoluteTitle: true,
+  description: `${site.name}를 쓰는 ${site.author.name}(${site.author.nameKo})는 누구인지, AI로 무엇을 만들고 무엇을 기록하는지, 마스코트 ${site.author.nickname}은 왜 거북이인지 소개합니다.`,
   path: "/about",
 });
 
@@ -35,14 +38,14 @@ export default function AboutPage() {
     <article className="mx-auto max-w-[44rem]">
       <JsonLd data={profileJsonLd} />
       <Avatar size={112} className="mb-7" />
-      <h1 className="text-4xl font-bold tracking-[-0.035em] sm:text-5xl">소개</h1>
-      <p className="mt-4 text-lg font-semibold">{site.author.fullName}</p>
-      <p className="mt-3 text-lg leading-relaxed text-muted">{site.author.bio}</p>
+      <h1 className="text-4xl font-bold tracking-[-0.035em] sm:text-5xl">{site.author.fullName}</h1>
+      <p className="mt-4 text-lg leading-relaxed text-muted">{site.author.bio}</p>
       <div className="prose mt-12">
         <h2>이 블로그는 무엇을 올리나요?</h2>
         <p>
-          두 가지입니다. 하나는 직접 만든 웹 게임이고, <Link href="/play">플레이</Link>에서 설치 없이 바로 해 볼 수 있습니다.
-          다른 하나는 그 게임을 만든 과정입니다. 중간에 막혔던 지점과 배운 것을 넘겨 보는 카드와 글로 남깁니다.
+          AI로 만든 것은 무엇이든 올립니다. 올리는 것은 두 가지입니다. 하나는 결과물입니다. 지금은 직접 만든 웹 게임이 있고,{" "}
+          <Link href="/play">플레이</Link>에서 설치 없이 바로 해 볼 수 있습니다. 다른 하나는 만든 과정입니다. 중간에 막혔던
+          지점과 배운 것을 넘겨 보는 카드와 글로 남깁니다.
           전문가의 정답이 아니라 초보의 과정을 그대로 적는 것이 목표라서, 틀린 부분이 있으면 나중에 글 상단에 수정
           이력을 남깁니다.
         </p>
@@ -56,7 +59,7 @@ export default function AboutPage() {
         </ul>
         <h2>AI는 어디까지 쓰나요?</h2>
         <p>
-          많이 씁니다. 게임의 코드와 그림은 AI 코딩 도구가 만들고, 저는 무엇을 만들지 정하고 직접 해 보고 고칠 곳을
+          많이 씁니다. 코드와 그림은 AI 코딩 도구가 만들고, 저는 무엇을 만들지 정하고 직접 써 보고 고칠 곳을
           짚습니다. 어느 부분을 누가 했는지는 글마다 적습니다.
         </p>
         <h2>마스코트는 왜 거북이인가요?</h2>
@@ -86,6 +89,7 @@ export default function AboutPage() {
           ))}
         </ul>
       </div>
+      <Follow id="follow" className="mt-8 scroll-mt-24" />
     </article>
   );
 }

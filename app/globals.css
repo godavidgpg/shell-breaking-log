@@ -679,6 +679,35 @@ input {
   transform-origin: 0 50%;
 }
 
+/* Follow: the button turns into an email field and a send button on one line; the note sits under them. */
+.follow {
+  max-width: 26rem;
+}
+.follow__row {
+  display: flex;
+  gap: 0.5rem;
+}
+.follow__input {
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  /* 16px: anything smaller makes iOS Safari zoom the page when the field is focused */
+  font-size: 1rem;
+}
+.follow__input:focus {
+  border-color: var(--fg);
+}
+.follow__note {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 /* Author photo: a plain circle with a hairline, so a busy background still reads as a portrait. */
 .avatar {
   display: block;

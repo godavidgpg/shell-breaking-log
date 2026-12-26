@@ -1,6 +1,6 @@
 # David's Tech Blog
 
-직접 만든 웹 게임을 올리고, 만든 과정을 카드뉴스와 글로 정리하는 기술 블로그. Next.js 16 (App Router, Cache Components) + 마크다운 파일 + Vercel. 옛 이름은 "거북왕의 껍질깨기 기록"이고, 거북왕은 마스코트 이름으로 남아 있다.
+AI로 만든 것은 무엇이든 올리고(지금은 웹 게임), 만든 과정을 카드뉴스와 글로 기록하는 기술 블로그. Next.js 16 (App Router, Cache Components) + 마크다운 파일 + Vercel. 옛 이름은 "거북왕의 껍질깨기 기록"이고, 거북왕은 마스코트 이름으로 남아 있다.
 
 ## 구조
 
@@ -14,6 +14,8 @@
 - 운영 주소는 https://davids-tech-blog.vercel.app 이다(2026-12-26에 `shell-breaking-log.vercel.app`에서 옮김). `lib/site.ts`의 `PRODUCTION_URL`이 운영 빌드의 canonical·사이트맵 주소가 되고, 옛 주소는 `next.config.ts`의 `redirects()`가 같은 경로의 새 주소로 영구 이동시킨다. 주소를 또 바꾸면 이 두 곳을 같이 고치고, 옛 도메인은 Vercel 프로젝트에서 떼지 않는다(떼면 옛 링크가 끊긴다).
 - `lib/seo.ts`의 `pageMeta()` — 페이지마다 canonical·OG를 통째로 만든다. 공유 이미지는 `image`로 주고, 안 주면 사이트 기본 그림(`/opengraph-image`)이 들어간다. 글은 자기 `opengraph-image`를 쓴다.
 - `next.config.ts` — `/games/*` 원본 파일은 `X-Robots-Tag: noindex`. 검색에는 `/play/<게임>` 페이지가 잡혀야 한다.
+- `components/Follow.tsx`, `components/FollowForm.tsx` — 팔로우 단추(홈 첫 화면, 글 아래 글쓴이 상자, 소개 맨 아래, 바닥글 링크). 누르면 이메일 칸이 나오고, 주소는 이 사이트에 저장하지 않고 follow.it(무료 Basic)으로 바로 보낸다. follow.it이 `/feed.xml`을 5~6시간마다 확인해 새 글 메일을 보낸다. 보낼 주소는 `lib/site.ts`의 `follow.action`이고, 비우면 단추가 전부 사라진다. 돈이 드는 요금제로 올리지 않는다.
+- 검색 노출 규칙: 글이 1편뿐인 태그 페이지는 noindex이고 사이트맵에서 뺀다(2편이 되면 자동으로 들어간다). 홈 제목은 `site.homeTitle`, 소개 제목은 이름(David Go, 고평강)을 앞에 둔다. 홈의 카드 부채는 가운데 장만 먼저 받는다.
 - `scripts/indexnow.mjs` — 사이트맵의 모든 주소를 IndexNow(빙, 네이버 등)에 알린다. 글을 올리거나 고쳐서 배포한 뒤에 돌린다. 키는 `lib/site.ts`의 `indexNowKey`와 `public/<키>.txt`에 같은 값으로 있다.
 - 검색엔진 등록(2026-12-26): 구글 서치 콘솔은 `public/google6c194b0bd9c08439.html` 파일로, 네이버 서치어드바이저는 `lib/site.ts`의 `verification.naver` 메타 태그로 소유 확인을 받았고, 둘 다 `sitemap.xml`을 제출했다. 이 파일과 값을 지우면 소유 확인이 풀린다. 주소를 옮기면 두 곳에 새로 등록해야 한다.
 - `scripts/make-hero-strip.mjs` — 홈에서 걸어가는 용사 띠(`public/media/heroes.png`)를 게임 스프라이트로 다시 그린다. 게임 개발 서버(`http://localhost:3000`)가 떠 있어야 한다.

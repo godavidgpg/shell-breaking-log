@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/play/[game]">): Promise<Metadata> {
   const g = getGame((await params).game);
   if (!g) return { title: "게임을 찾을 수 없어요", robots: { index: false } };
-  return pageMeta({ title: `${g.title} 플레이`, description: `${g.tagline}. ${g.description}`, path: `/play/${g.slug}`, image: g.cover });
+  return pageMeta({ title: `${g.title}: ${g.tagline} 웹 게임`, description: `${g.description} 설치 없이 브라우저에서 무료로 할 수 있습니다.`, path: `/play/${g.slug}`, image: g.cover });
 }
 
 // params are runtime data when a route is re-rendered after revalidation, so the body streams inside Suspense.
@@ -50,9 +50,20 @@ async function GameView({ params }: { params: Promise<{ game: string }> }) {
     author: { "@type": "Person", "@id": personId, name: site.author.name, url: `${site.url}/about` },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "홈", item: site.url },
+      { "@type": "ListItem", position: 2, name: "플레이", item: `${site.url}/play` },
+      { "@type": "ListItem", position: 3, name: g.title, item: url },
+    ],
+  };
+
   return (
     <div className="grid gap-7 lg:grid-cols-[408px_minmax(0,1fr)] lg:gap-14">
       <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       {/* The game is a phone-sized page. Wide screens get it running in a frame; phones get the cover and open it full screen.
           Both sit in one box so the cover on the previous page has a single element to morph into. */}
       <ViewTransition name={`game-${g.slug}`} share="morph" default="none">

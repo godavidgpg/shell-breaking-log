@@ -17,7 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .map((c) => ({ c, list: posts.filter((p) => p.category === c) }))
       .filter(({ list }) => list.length > 0)
       .map(({ c, list }) => ({ url: `${site.url}/category/${encodeURIComponent(c)}`, lastModified: newest(list) })),
-    ...getAllTags().map(({ tag }) => ({
+    // Tags with a single post are noindex (see app/tags/[tag]/page.tsx), so they are not listed.
+    ...getAllTags().filter(({ count }) => count > 1).map(({ tag }) => ({
       url: `${site.url}/tags/${encodeURIComponent(tag)}`,
       lastModified: newest(posts.filter((p) => p.tags.includes(tag))),
     })),

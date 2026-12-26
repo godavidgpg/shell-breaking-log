@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { Avatar } from "@/components/Avatar";
 import { CardDeck } from "@/components/CardDeck";
+import { Follow } from "@/components/Follow";
 import { ArrowUpRight } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Markdown } from "@/components/Markdown";
@@ -149,6 +150,7 @@ async function PostArticle({ params }: { params: Promise<{ slug: string }> }) {
               </li>
             ))}
           </ul>
+          <Follow className="mt-5" />
         </section>
         <nav aria-label="이전/다음 글" className="grid sm:grid-cols-2 gap-3 text-sm">
           {older ? (

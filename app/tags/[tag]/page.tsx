@@ -19,6 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/tags/[tag]">): Pr
     title: `#${tag} 태그 글`,
     description: `${site.name}의 #${tag} 글 ${posts.length}편: ${posts.slice(0, 3).map((p) => p.title).join(", ")}`,
     path: `/tags/${encodeURIComponent(tag)}`,
+    // A tag with one post is a copy of that post's summary. It stays reachable, but is kept out of search until a second post joins it.
+    noindex: posts.length < 2,
   });
 }
 

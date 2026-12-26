@@ -40,7 +40,7 @@ try {
   fs.mkdirSync(thumbs, { recursive: true });
   await page.addStyleTag({ content: ".export-cards .deck{width:480px}.export-cards .card{width:480px;height:600px}" });
   for (let i = 0; i < n; i++) {
-    await cards.nth(i).screenshot({ path: path.join(thumbs, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 88 });
+    await cards.nth(i).screenshot({ path: path.join(thumbs, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 78 });
   }
   console.log(`${n} small copies in ${thumbs}`);
 } finally {

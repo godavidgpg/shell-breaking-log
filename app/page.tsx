@@ -3,6 +3,7 @@ import path from "node:path";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { Avatar } from "@/components/Avatar";
+import { Follow } from "@/components/Follow";
 import { Intro } from "@/components/Intro";
 import { Parade } from "@/components/Parade";
 import { Tilt } from "@/components/Tilt";
@@ -14,7 +15,7 @@ import { getAllPosts } from "@/lib/posts";
 import { pageMeta } from "@/lib/seo";
 import { profileLinks, site } from "@/lib/site";
 
-export const metadata = pageMeta({ title: site.name, description: site.description, path: "/", absoluteTitle: true });
+export const metadata = pageMeta({ title: site.homeTitle, description: site.description, path: "/", absoluteTitle: true });
 
 function fanPictures(slug: string): string[] {
   const dir = path.join(process.cwd(), "public", "media", "cards", slug);
@@ -42,7 +43,7 @@ export default function Home() {
           {/* The words the slot rolls through before it lands are CSS content, so the heading's text stays one clean sentence. */}
           <h1 className="hero-title text-[2.6rem] font-bold leading-[1.14] tracking-[-0.04em] sm:text-[3.6rem]">
             <span className="hero-line">
-              <span className="punch" style={{ "--w": 0 } as React.CSSProperties}>게임을</span>{" "}
+              <span className="punch" style={{ "--w": 0 } as React.CSSProperties}>AI로</span>{" "}
               <span className="punch" style={{ "--w": 1 } as React.CSSProperties}>만들고,</span>
             </span>
             <span className="hero-line">
@@ -76,13 +77,15 @@ export default function Home() {
               </Link>
             </li>
           </ul>
+          <Follow className="hero-rise hero-rise--late mt-7" />
         </div>
         {deck && fan.length > 0 && (
           <Tilt className="fan">
             <Link href={`/posts/${deck.slug}`} className="fan__in" aria-label={`카드로 보기: ${deck.title}`}>
               {fan.map((src, i) => (
+                // Only the middle slide (the one on top) is fetched early; the four behind it wait, so they do not race the stylesheet on a slow phone.
                 // eslint-disable-next-line @next/next/no-img-element -- already sized for this slot by scripts/export-cards.mjs
-                <img key={src} src={src} alt="" width={480} height={600} className="fan__card" style={{ "--k": i - (fan.length - 1) / 2, "--o": Math.abs(i - (fan.length - 1) / 2) } as React.CSSProperties} />
+                <img key={src} src={src} alt="" width={480} height={600} decoding="async" fetchPriority={src === fan[(fan.length - 1) / 2] ? "high" : "low"} className="fan__card" style={{ "--k": i - (fan.length - 1) / 2, "--o": Math.abs(i - (fan.length - 1) / 2) } as React.CSSProperties} />
               ))}
             </Link>
           </Tilt>

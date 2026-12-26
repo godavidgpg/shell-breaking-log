@@ -30,6 +30,7 @@ const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: site.name,
+  alternateName: `${site.author.name}(${site.author.nameKo})의 기술 블로그`,
   url: site.url,
   description: site.description,
   inLanguage: "ko",
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   </a>
                 </li>
               ))}
+              {site.follow.action && <li><Link href="/about#follow" className="transition-colors hover:text-fg">팔로우</Link></li>}
               <li><a href="/feed.xml" className="transition-colors hover:text-fg">RSS</a></li>
               <li><Link href="/about" className="transition-colors hover:text-fg">소개</Link></li>
             </ul>

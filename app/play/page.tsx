@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "플레이",
+  title: "웹 게임 플레이: 설치 없이 바로 하는 무료 게임",
   description: `${site.author.name}가 만든 웹 게임 모음입니다. 설치와 가입 없이 브라우저에서 바로 할 수 있고, 광고와 결제가 없습니다.`,
   path: "/play",
 });

@@ -23,6 +23,13 @@ export const ArrowRight = () => (
   </svg>
 );
 
+export const Mail = () => (
+  <svg {...base}>
+    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="m4 7.5 8 6 8-6" />
+  </svg>
+);
+
 export const Search = () => (
   <svg {...base}>
     <circle cx="11" cy="11" r="6.5" />
