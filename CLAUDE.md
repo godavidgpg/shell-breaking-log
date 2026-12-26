@@ -15,7 +15,7 @@
 - `lib/seo.ts`의 `pageMeta()` — 페이지마다 canonical·OG를 통째로 만든다. 공유 이미지는 `image`로 주고, 안 주면 사이트 기본 그림(`/opengraph-image`)이 들어간다. 글은 자기 `opengraph-image`를 쓴다.
 - `next.config.ts` — `/games/*` 원본 파일은 `X-Robots-Tag: noindex`. 검색에는 `/play/<게임>` 페이지가 잡혀야 한다.
 - `scripts/indexnow.mjs` — 사이트맵의 모든 주소를 IndexNow(빙, 네이버 등)에 알린다. 글을 올리거나 고쳐서 배포한 뒤에 돌린다. 키는 `lib/site.ts`의 `indexNowKey`와 `public/<키>.txt`에 같은 값으로 있다.
-- 검색 콘솔 소유 확인 코드는 `lib/site.ts`의 `verification`에 적는다(구글, 네이버). 공개되는 값이라 코드에 둔다.
+- 검색엔진 등록(2026-12-26): 구글 서치 콘솔은 `public/google6c194b0bd9c08439.html` 파일로, 네이버 서치어드바이저는 `lib/site.ts`의 `verification.naver` 메타 태그로 소유 확인을 받았고, 둘 다 `sitemap.xml`을 제출했다. 이 파일과 값을 지우면 소유 확인이 풀린다. 주소를 옮기면 두 곳에 새로 등록해야 한다.
 - `scripts/make-hero-strip.mjs` — 홈에서 걸어가는 용사 띠(`public/media/heroes.png`)를 게임 스프라이트로 다시 그린다. 게임 개발 서버(`http://localhost:3000`)가 떠 있어야 한다.
 - `components/Mascot.tsx` — 마스코트 SVG. 지금은 소개 페이지와 404에서만 쓴다.
 - `app/admin/*`, `app/api/admin/*`, `proxy.ts` — 비밀번호 보호 글쓰기 UI. 세션은 `lib/session.ts`.
