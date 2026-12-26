@@ -99,7 +99,7 @@ async function PostArticle({ params }: { params: Promise<{ slug: string }> }) {
         </ViewTransition>
         <p className="mt-4 text-lg leading-relaxed text-muted">{post.description}</p>
         <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-          <Link href="/about" className="font-medium text-fg transition-colors hover:text-primary" rel="author">{site.author.name}</Link>
+          <Link href="/about" className="font-medium text-fg transition-colors hover:text-primary" rel="author">{site.author.fullName}</Link>
           <span aria-hidden="true">·</span>
           <time dateTime={post.date} className="font-mono text-[0.8rem] tabular-nums">{formatDate(post.date)}</time>
           {post.updated && post.updated !== post.date && (
@@ -137,7 +137,7 @@ async function PostArticle({ params }: { params: Promise<{ slug: string }> }) {
         )}
         <section className="border-t border-border pt-6" aria-label="글쓴이">
           <Avatar size={56} className="mb-4" />
-          <p className="font-semibold">{site.author.name}</p>
+          <p className="font-semibold">{site.author.fullName}</p>
           <p className="mt-1 text-sm leading-relaxed text-muted">{site.author.bio}</p>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
             {profileLinks.map((l) => (

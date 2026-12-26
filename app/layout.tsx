@@ -79,7 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="flex-1 w-full mx-auto max-w-5xl px-5 py-10 sm:py-16">{children}</main>
         <footer className="border-t border-border">
           <div className="mx-auto max-w-5xl px-5 py-8 text-sm text-muted flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {buildYear} {site.author.name}</p>
+            <p>© {buildYear} {site.author.fullName}</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {profileLinks.map((l) => (
                 <li key={l.label}>

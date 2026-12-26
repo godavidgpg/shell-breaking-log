@@ -9,16 +9,23 @@ function siteUrl(): string {
   return isLocal(fromEnv) ? PRODUCTION_URL : fromEnv!;
 }
 
+const AUTHOR_NAME = process.env.NEXT_PUBLIC_AUTHOR_NAME ?? "David Go";
+const AUTHOR_NAME_KO = "고평강";
+
 export const site = {
   name: "David's Tech Blog",
   tagline: "만든 게임은 바로 해 보고, 만든 과정은 카드로 넘겨 보는 블로그",
   description:
-    "AI 서비스·사업, 전략 기획을 준비하는 David가 AI와 함께 만든 웹 게임을 올리고, 만들면서 막힌 지점과 배운 점을 카드뉴스와 글로 정리하는 기술 블로그입니다.",
+    "AI 서비스·사업, 전략 기획을 준비하는 David Go(고평강)가 AI와 함께 만든 웹 게임을 올리고, 만들면서 막힌 지점과 배운 점을 카드뉴스와 글로 정리하는 기술 블로그입니다.",
   // A real NEXT_PUBLIC_SITE_URL wins; otherwise PRODUCTION_URL. Dev stays on localhost.
   url: siteUrl().replace(/\/$/, ""),
   locale: "ko_KR",
   author: {
-    name: process.env.NEXT_PUBLIC_AUTHOR_NAME ?? "David",
+    /** Used inside sentences, titles and structured data. */
+    name: AUTHOR_NAME,
+    nameKo: AUTHOR_NAME_KO,
+    /** Shown wherever the author is named on the page: byline, author box, about, footer. */
+    fullName: `${AUTHOR_NAME} / ${AUTHOR_NAME_KO}`,
     /** The mascot's name, and the nickname the older posts were written under. */
     nickname: "거북왕",
     bio: "AI 서비스·사업, 전략 기획 지망생. 만들고 싶은 것을 AI와 같이 직접 만들어 보고, 그 과정을 숨김없이 적습니다.",

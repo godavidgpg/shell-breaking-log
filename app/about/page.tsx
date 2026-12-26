@@ -21,7 +21,7 @@ const profileJsonLd = {
     "@type": "Person",
     "@id": personId,
     name: site.author.name,
-    alternateName: site.author.nickname,
+    alternateName: [site.author.nameKo, site.author.nickname],
     image: `${site.url}${profilePhoto() ?? "/opengraph-image"}`,
     description: site.author.bio,
     url: `${site.url}/about`,
@@ -36,7 +36,8 @@ export default function AboutPage() {
       <JsonLd data={profileJsonLd} />
       <Avatar size={112} className="mb-7" />
       <h1 className="text-4xl font-bold tracking-[-0.035em] sm:text-5xl">소개</h1>
-      <p className="mt-6 text-lg leading-relaxed text-muted">{site.author.bio}</p>
+      <p className="mt-4 text-lg font-semibold">{site.author.fullName}</p>
+      <p className="mt-3 text-lg leading-relaxed text-muted">{site.author.bio}</p>
       <div className="prose mt-12">
         <h2>이 블로그는 무엇을 올리나요?</h2>
         <p>

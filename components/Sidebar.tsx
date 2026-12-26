@@ -8,7 +8,7 @@ export function Sidebar() {
   return (
     <aside className="space-y-10 text-sm">
       <section>
-        <h2 className="font-semibold">{site.author.name}</h2>
+        <h2 className="font-semibold">{site.author.fullName}</h2>
         <p className="mt-2 leading-relaxed text-muted">{site.author.bio}</p>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
           {profileLinks.map((l) => (

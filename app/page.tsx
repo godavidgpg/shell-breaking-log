@@ -11,7 +11,6 @@ import { LoopVideo } from "@/components/LoopVideo";
 import { PostList } from "@/components/PostList";
 import { games } from "@/lib/games";
 import { getAllPosts } from "@/lib/posts";
-import { profilePhoto } from "@/lib/profile";
 import { pageMeta } from "@/lib/seo";
 import { profileLinks, site } from "@/lib/site";
 
@@ -56,13 +55,12 @@ export default function Home() {
           </h1>
           <p className="hero-rise mt-6 text-lg leading-relaxed text-muted">{site.description}</p>
           <ul className="hero-rise hero-rise--late mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
-            {profilePhoto() && (
-              <li className="-mr-2">
-                <Link href="/about" aria-label={`${site.author.name} 소개`}>
-                  <Avatar size={40} />
-                </Link>
-              </li>
-            )}
+            <li className="w-full sm:w-auto">
+              <Link href="/about" className="inline-flex items-center gap-3 font-semibold">
+                <Avatar size={40} />
+                {site.author.fullName}
+              </Link>
+            </li>
             {profileLinks.map((l) => (
               <li key={l.label}>
                 <a href={l.href} target="_blank" rel="noopener noreferrer me" className="ext inline-flex items-center gap-1 underline decoration-border decoration-[1.5px] underline-offset-4 transition-colors hover:decoration-fg">
