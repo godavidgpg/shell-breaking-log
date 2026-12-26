@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { ArrowRight, ArrowUpRight, Play } from "@/components/Icons";
+import { GameFrame } from "@/components/GameFrame";
 import { JsonLd } from "@/components/JsonLd";
 import { LoopVideo } from "@/components/LoopVideo";
 import { formatDate } from "@/components/PostList";
@@ -69,7 +70,7 @@ async function GameView({ params }: { params: Promise<{ game: string }> }) {
       <ViewTransition name={`game-${g.slug}`} share="morph" default="none">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="hidden rounded-[30px] border border-border bg-[#0b0b0c] p-2 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] lg:block">
-            <iframe src={g.src} title={`${g.title} 게임 화면`} width={390} height={760} loading="lazy" allow="autoplay; fullscreen" className="block h-[760px] w-[390px] rounded-[22px] bg-[#3a2634]" />
+            <GameFrame src={g.src} title={`${g.title} 게임 화면`} />
           </div>
           <div className="overflow-hidden rounded-xl border border-border lg:hidden">
             {g.clip ? (
