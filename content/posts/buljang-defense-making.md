@@ -70,6 +70,7 @@ cards:
     title: "지금 바로\n해 볼 수 있어요"
     body: 설치도 가입도 없어요. 브라우저에서 열면 바로 시작해요.
     image: /cards/buljang-defense/logo.png
+    pixel: true
     alt: 불장 디펜스 아이콘
     href: /play/buljang-defense
     cta: 불장 디펜스 플레이

@@ -21,6 +21,8 @@ export type Card = {
   /** end: where the button goes. */
   href?: string;
   cta?: string;
+  /** The picture is pixel art: keep its hard edges when it is scaled. */
+  pixel?: boolean;
   why?: string;
 };
 
@@ -78,6 +80,7 @@ function parseCards(v: unknown): Card[] | undefined {
       : undefined,
     href: str(c.href),
     cta: str(c.cta),
+    pixel: c.pixel === true || undefined,
     why: str(c.why),
   }));
 }

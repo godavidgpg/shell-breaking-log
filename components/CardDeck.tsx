@@ -38,7 +38,7 @@ function CardBody({ card: c, first }: { card: Card; first: boolean }) {
   const Title = c.layout === "cover" ? "p" : "h2";
   const picture = c.image && (
     // eslint-disable-next-line @next/next/no-img-element -- slides are exported as-is; the optimizer would resize them
-    <img src={c.image} alt={c.alt ?? ""} loading={first ? "eager" : "lazy"} decoding="async" />
+    <img src={c.image} alt={c.alt ?? ""} loading={first ? "eager" : "lazy"} decoding="async" className={c.pixel ? "is-pixel" : undefined} />
   );
   return (
     <>
