@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   description: site.description,
   openGraph: { type: "website", locale: site.locale, siteName: site.name, title: site.name, description: site.description },
   twitter: { card: "summary_large_image" },
-  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  verification: {
+    ...(site.verification.google ? { google: site.verification.google } : {}),
+    ...(site.verification.naver ? { other: { "naver-site-verification": site.verification.naver } } : {}),
+  },
 };
 
 // Evaluated once at build time; a render-time new Date() would block prerendering.

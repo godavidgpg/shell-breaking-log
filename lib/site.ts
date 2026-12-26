@@ -26,6 +26,16 @@ export const site = {
     /** Full LinkedIn profile URL. Empty = the link is not rendered anywhere. */
     linkedin: process.env.NEXT_PUBLIC_AUTHOR_LINKEDIN ?? "https://www.linkedin.com/in/david-gopyunggang/",
   },
+  /**
+   * Ownership codes the search consoles hand out (the content of their verification meta tag). They are public by nature.
+   * Empty = the tag is not rendered. google can also come from GOOGLE_SITE_VERIFICATION.
+   */
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION ?? "",
+    naver: "",
+  },
+  /** IndexNow key. The same text is served at /<key>.txt, which is how Bing and Naver know the submitter owns the site. */
+  indexNowKey: "b912de1bc3896aad851f740f10034226",
   /** Optional custom mascot picture (e.g. "/mascot.png" placed in public/). Empty = built-in SVG turtle king. */
   mascotImage: process.env.NEXT_PUBLIC_MASCOT_URL ?? "",
   categories: ["AI", "게임", "기획", "개발", "회고"] as const,

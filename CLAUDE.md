@@ -14,6 +14,8 @@
 - 운영 주소는 https://davids-tech-blog.vercel.app 이다(2026-12-26에 `shell-breaking-log.vercel.app`에서 옮김). `lib/site.ts`의 `PRODUCTION_URL`이 운영 빌드의 canonical·사이트맵 주소가 되고, 옛 주소는 `next.config.ts`의 `redirects()`가 같은 경로의 새 주소로 영구 이동시킨다. 주소를 또 바꾸면 이 두 곳을 같이 고치고, 옛 도메인은 Vercel 프로젝트에서 떼지 않는다(떼면 옛 링크가 끊긴다).
 - `lib/seo.ts`의 `pageMeta()` — 페이지마다 canonical·OG를 통째로 만든다. 공유 이미지는 `image`로 주고, 안 주면 사이트 기본 그림(`/opengraph-image`)이 들어간다. 글은 자기 `opengraph-image`를 쓴다.
 - `next.config.ts` — `/games/*` 원본 파일은 `X-Robots-Tag: noindex`. 검색에는 `/play/<게임>` 페이지가 잡혀야 한다.
+- `scripts/indexnow.mjs` — 사이트맵의 모든 주소를 IndexNow(빙, 네이버 등)에 알린다. 글을 올리거나 고쳐서 배포한 뒤에 돌린다. 키는 `lib/site.ts`의 `indexNowKey`와 `public/<키>.txt`에 같은 값으로 있다.
+- 검색 콘솔 소유 확인 코드는 `lib/site.ts`의 `verification`에 적는다(구글, 네이버). 공개되는 값이라 코드에 둔다.
 - `scripts/make-hero-strip.mjs` — 홈에서 걸어가는 용사 띠(`public/media/heroes.png`)를 게임 스프라이트로 다시 그린다. 게임 개발 서버(`http://localhost:3000`)가 떠 있어야 한다.
 - `components/Mascot.tsx` — 마스코트 SVG. 지금은 소개 페이지와 404에서만 쓴다.
 - `app/admin/*`, `app/api/admin/*`, `proxy.ts` — 비밀번호 보호 글쓰기 UI. 세션은 `lib/session.ts`.
