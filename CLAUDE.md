@@ -11,7 +11,7 @@
 - `components/CardDeck.tsx`, `components/DeckNav.tsx` — 카드 덱. 카드 안의 크기는 전부 `cqw`(카드 폭의 1%)라서 같은 마크업이 화면에서는 4:5 카드, 내보내면 1080×1350 이미지가 된다. 스타일은 `app/globals.css`의 "Card-news deck" 아래.
 - `scripts/export-cards.mjs` — 카드 글의 카드를 그림으로 저장한다. `public/media/cards/<slug>/NN.jpg`(480×600)는 홈 첫 화면의 카드 부채가 쓰고, `exports/<slug>/01.png…`(1080×1350)는 필요할 때 쓰는 큰 그림이다. 카드 글을 고치면 다시 돌린다.
 - `lib/profile.ts`, `components/Avatar.tsx` — 글쓴이 사진. `public/photos/profile.jpg`(또는 .jpeg/.png/.webp)가 있으면 홈 첫 화면, 소개, 글 아래 글쓴이 상자에 뜨고, 없으면 아무것도 그리지 않는다.
-- `lib/site.ts`의 `siteUrl()` — 운영 빌드에서는 주소가 절대 localhost가 되지 않는다(환경 변수에 localhost가 들어 있어도 무시하고 Vercel 운영 도메인, 그다음 `PRODUCTION_URL`을 쓴다). 도메인을 바꾸면 `PRODUCTION_URL`도 바꾼다.
+- 운영 주소는 https://davids-tech-blog.vercel.app 이다(2026-12-26에 `shell-breaking-log.vercel.app`에서 옮김). `lib/site.ts`의 `PRODUCTION_URL`이 운영 빌드의 canonical·사이트맵 주소가 되고, 옛 주소는 `next.config.ts`의 `redirects()`가 같은 경로의 새 주소로 영구 이동시킨다. 주소를 또 바꾸면 이 두 곳을 같이 고치고, 옛 도메인은 Vercel 프로젝트에서 떼지 않는다(떼면 옛 링크가 끊긴다).
 - `lib/seo.ts`의 `pageMeta()` — 페이지마다 canonical·OG를 통째로 만든다. 공유 이미지는 `image`로 주고, 안 주면 사이트 기본 그림(`/opengraph-image`)이 들어간다. 글은 자기 `opengraph-image`를 쓴다.
 - `next.config.ts` — `/games/*` 원본 파일은 `X-Robots-Tag: noindex`. 검색에는 `/play/<게임>` 페이지가 잡혀야 한다.
 - `scripts/make-hero-strip.mjs` — 홈에서 걸어가는 용사 띠(`public/media/heroes.png`)를 게임 스프라이트로 다시 그린다. 게임 개발 서버(`http://localhost:3000`)가 떠 있어야 한다.

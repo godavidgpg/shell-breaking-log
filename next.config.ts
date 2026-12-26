@@ -22,6 +22,17 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The blog used to live at shell-breaking-log.vercel.app. Old links and search results land on the same page at the new address.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "shell-breaking-log.vercel.app" }],
+        destination: "https://davids-tech-blog.vercel.app/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },

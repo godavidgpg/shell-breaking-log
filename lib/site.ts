@@ -1,13 +1,12 @@
-/** The live address. Used whenever a production build has no better answer, so canonical links never say localhost. */
-const PRODUCTION_URL = "https://shell-breaking-log.vercel.app";
+/** The live address. Every production build uses it for canonical links, the sitemap and share pictures. */
+export const PRODUCTION_URL = "https://davids-tech-blog.vercel.app";
 const isLocal = (u?: string) => !u || /\/\/(localhost|127\.0\.0\.1)/.test(u);
 
 function siteUrl(): string {
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.NODE_ENV !== "production") return fromEnv ?? "http://localhost:3000";
   // A localhost value copied from .env.example into the host's settings must not win in production.
-  if (!isLocal(fromEnv) || process.env.NODE_ENV !== "production") return fromEnv ?? "http://localhost:3000";
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  return vercel ? `https://${vercel}` : PRODUCTION_URL;
+  return isLocal(fromEnv) ? PRODUCTION_URL : fromEnv!;
 }
 
 export const site = {
@@ -15,7 +14,7 @@ export const site = {
   tagline: "만든 게임은 바로 해 보고, 만든 과정은 카드로 넘겨 보는 블로그",
   description:
     "AI 서비스·사업, 전략 기획을 준비하는 David가 AI와 함께 만든 웹 게임을 올리고, 만들면서 막힌 지점과 배운 점을 카드뉴스와 글로 정리하는 기술 블로그입니다.",
-  // A real NEXT_PUBLIC_SITE_URL wins; otherwise the Vercel production domain, then PRODUCTION_URL. Dev stays on localhost.
+  // A real NEXT_PUBLIC_SITE_URL wins; otherwise PRODUCTION_URL. Dev stays on localhost.
   url: siteUrl().replace(/\/$/, ""),
   locale: "ko_KR",
   author: {
