@@ -26,7 +26,7 @@ const profileJsonLd = {
     description: site.author.bio,
     url: `${site.url}/about`,
     sameAs: profileLinks.map((l) => l.href),
-    knowsAbout: ["게임 기획", "AI", "LLM 애플리케이션", "Next.js"],
+    knowsAbout: ["AI 서비스 기획", "사업 기획", "전략 기획", "AI", "LLM 애플리케이션", "Next.js"],
   },
 };
 

@@ -14,7 +14,7 @@ export const site = {
   name: "David's Tech Blog",
   tagline: "만든 게임은 바로 해 보고, 만든 과정은 카드로 넘겨 보는 블로그",
   description:
-    "게임과 기획을 좋아하는 David가 AI와 함께 만든 웹 게임을 올리고, 만들면서 막힌 지점과 배운 점을 카드뉴스와 글로 정리하는 기술 블로그입니다.",
+    "AI 서비스·사업, 전략 기획을 준비하는 David가 AI와 함께 만든 웹 게임을 올리고, 만들면서 막힌 지점과 배운 점을 카드뉴스와 글로 정리하는 기술 블로그입니다.",
   // A real NEXT_PUBLIC_SITE_URL wins; otherwise the Vercel production domain, then PRODUCTION_URL. Dev stays on localhost.
   url: siteUrl().replace(/\/$/, ""),
   locale: "ko_KR",
@@ -22,7 +22,7 @@ export const site = {
     name: process.env.NEXT_PUBLIC_AUTHOR_NAME ?? "David",
     /** The mascot's name, and the nickname the older posts were written under. */
     nickname: "거북왕",
-    bio: "게임을 사랑하고 기획을 좋아하는 AI 입문자. 만들고 싶은 게임을 AI와 같이 만들고, 그 과정을 숨김없이 적습니다.",
+    bio: "AI 서비스·사업, 전략 기획 지망생. 만들고 싶은 것을 AI와 같이 직접 만들어 보고, 그 과정을 숨김없이 적습니다.",
     github: process.env.NEXT_PUBLIC_AUTHOR_GITHUB ?? "https://github.com/godavidgpg",
     /** Full LinkedIn profile URL. Empty = the link is not rendered anywhere. */
     linkedin: process.env.NEXT_PUBLIC_AUTHOR_LINKEDIN ?? "https://www.linkedin.com/in/david-gopyunggang/",
