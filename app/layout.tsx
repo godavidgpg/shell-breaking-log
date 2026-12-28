@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "@/components/Icons";
+import { OwnerLink } from "@/components/OwnerLink";
 import { Pulse } from "@/components/Pulse";
 import { personId } from "@/lib/seo";
 import { profileLinks, site } from "@/lib/site";
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {site.follow.action && <li><Link href="/about#follow" className="transition-colors hover:text-fg">팔로우</Link></li>}
               <li><a href="/feed.xml" className="transition-colors hover:text-fg">RSS</a></li>
               <li><Link href="/about" className="transition-colors hover:text-fg">소개</Link></li>
+              <OwnerLink />
             </ul>
           </div>
         </footer>

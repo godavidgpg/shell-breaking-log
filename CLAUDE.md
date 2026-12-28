@@ -25,6 +25,7 @@ AI로 만든 것은 무엇이든 올리고(지금은 웹 게임), 만든 과정�
   - 저장소는 `lib/analytics/db.ts`가 고른다. 운영은 Vercel에 연결한 Neon Postgres(`DATABASE_URL`), 로컬은 `ANALYTICS_LOCAL_DB=<폴더>`를 주면 PGlite(프로세스 안 Postgres). 둘 다 없으면 아무것도 저장하지 않고 대시보드가 연결 방법을 안내한다. 표는 첫 요청 때 스스로 만든다.
   - 검증과 분류는 `lib/analytics/collect.ts`(순수 함수), 집계 SQL은 `lib/analytics/queries.ts`, 화면 조각은 `components/analytics/*`, 스타일은 `app/globals.css`의 "Analytics dashboard" 아래. 날짜는 전부 한국 시간으로 자른다.
   - 지키는 것: IP 주소와 쿠키는 저장하지 않는다(방문자는 `localStorage`의 무작위 번호 `pulse.v`). 추적 거부(DNT, GPC)면 브라우저에 아무것도 남기지 않는다. 검색 로봇은 뺀다. 관리자 쿠키가 있는 요청은 서버가 버리고, `/admin`을 연 브라우저는 `pulse.off`가 켜져 아예 보내지 않는다(내 방문 제외). 세션 리플레이처럼 화면이나 입력 내용을 담는 기능은 넣지 않는다.
+  - 바닥글의 "통계" 링크(`components/OwnerLink.tsx`)는 `/admin`을 연 적 있는 브라우저(`pulse.off`)에서만 보인다. 편의용일 뿐이고 잠금은 비밀번호가 한다.
   - 새 이벤트를 세고 싶으면 요소에 `data-pulse="이름"`(누름) 또는 폼에 `data-pulse-submit="이름"`(보냄)을 붙이고 `app/admin/analytics/page.tsx`의 `TAP_NAMES`에 한글 이름을 더한다.
   - 지나간 페이지는 Next가 숨긴 채 문서에 남겨 두므로(Activity), 추적기에서 DOM을 찾을 때는 화면에 놓인 것만 고른다.
   - 테스트는 `npm test`(`tests/analytics.test.ts`, 메모리 PGlite). 가짜 방문 기록은 `ANALYTICS_LOCAL_DB=.data/pulse node scripts/seed-analytics.ts`로 넣는다(로컬 전용, 서버를 끄고 실행. 서버와 동시에 같은 폴더를 열면 DB가 깨진다).

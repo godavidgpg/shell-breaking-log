@@ -123,7 +123,12 @@ function start() {
     report(false);
     page = null;
     const path = location.pathname;
-    if (path.startsWith("/admin")) return void store(() => localStorage.setItem("pulse.off", "1"), undefined);
+    if (path.startsWith("/admin")) {
+      store(() => localStorage.setItem("pulse.off", "1"), undefined);
+      // "storage" only fires in other tabs; this lets the footer's owner link (OwnerLink) appear in this one too.
+      dispatchEvent(new Event("storage"));
+      return;
+    }
     if (off()) return;
     const p: Page = { pv: rid(10), path, title: "", visibleMs: 0, since: document.visibilityState === "visible" ? Date.now() : null, depth: 0, cards: 0, cardsTotal: 0, sent: "" };
     page = p;
