@@ -16,7 +16,7 @@ AI로 만든 것은 무엇이든 올리고(지금은 웹 게임), 만든 과정�
 - `next.config.ts` — `/games/*` 원본 파일은 `X-Robots-Tag: noindex`. 검색에는 `/play/<게임>` 페이지가 잡혀야 한다.
 - `components/Follow.tsx`, `components/FollowForm.tsx` — 팔로우 단추(홈 첫 화면, 글 아래 글쓴이 상자, 소개 맨 아래, 바닥글 링크). 누르면 이메일 칸이 나오고, 주소는 이 사이트에 저장하지 않고 follow.it(무료 Basic)으로 바로 보낸다. follow.it이 `/feed.xml`을 5~6시간마다 확인해 새 글 메일을 보낸다. 보낼 주소는 `lib/site.ts`의 `follow.action`이고, 비우면 단추가 전부 사라진다. 돈이 드는 요금제로 올리지 않는다.
 - 검색 노출 규칙: 글이 1편뿐인 태그 페이지는 noindex이고 사이트맵에서 뺀다(2편이 되면 자동으로 들어간다). 홈 제목은 `site.homeTitle`, 소개 제목은 이름(David Go, 고평강)을 앞에 둔다. 홈의 카드 부채는 가운데 장만 먼저 받는다.
-- `scripts/indexnow.mjs` — 사이트맵의 모든 주소를 IndexNow(빙, 네이버 등)에 알린다. 글을 올리거나 고쳐서 배포한 뒤에 돌린다. 키는 `lib/site.ts`의 `indexNowKey`와 `public/<키>.txt`에 같은 값으로 있다.
+- `scripts/indexnow.mjs` — 바뀐 주소를 IndexNow(빙, 네이버 등)에 알리고, 구글이 운영하는 WebSub 허브에 `/feed.xml`이 바뀌었다고 알린다. `.github/workflows/indexnow.yml`이 `content/posts`가 바뀐 push마다 배포를 기다렸다가 자동으로 돌리므로 손으로 돌릴 일은 없다(전체를 다시 보내려면 GitHub Actions에서 수동 실행). 키는 `lib/site.ts`의 `indexNowKey`와 `public/<키>.txt`에 같은 값으로 있다. 구글은 일반 글의 색인을 요청하는 API가 없어서 사이트맵과 피드를 스스로 읽어 간다(서치 콘솔의 "색인 생성 요청"은 손으로만 되고 하루 할당량이 있다).
 - 검색엔진 등록(2026-12-26): 구글 서치 콘솔은 `public/google6c194b0bd9c08439.html` 파일로, 네이버 서치어드바이저는 `lib/site.ts`의 `verification.naver` 메타 태그로 소유 확인을 받았고, 둘 다 `sitemap.xml`을 제출했다. 이 파일과 값을 지우면 소유 확인이 풀린다. 주소를 옮기면 두 곳에 새로 등록해야 한다.
 - `scripts/make-hero-strip.mjs` — 홈에서 걸어가는 용사 띠(`public/media/heroes.png`)를 게임 스프라이트로 다시 그린다. 게임 개발 서버(`http://localhost:3000`)가 떠 있어야 한다.
 - `components/Mascot.tsx` — 마스코트 SVG. 지금은 소개 페이지와 404에서만 쓴다.

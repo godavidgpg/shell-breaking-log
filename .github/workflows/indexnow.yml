@@ -1,0 +1,47 @@
+# When a post is added or changed on main, wait for Vercel to deploy it and tell the search engines.
+# No secrets are used: the IndexNow key is public by design (it is served at /<key>.txt).
+name: Tell search engines about changed posts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/posts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for the deploy, then notify
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # Run by hand, or the first push of a branch: there is nothing to compare with, so send every page.
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            node scripts/indexnow.mjs
+            exit 0
+          fi
+          paths=$(git diff --name-only --diff-filter=d "$BEFORE" "$GITHUB_SHA" -- content/posts | sed -n 's#^content/posts/\(.*\)\.md$#/posts/\1#p')
+          if [ -z "$paths" ]; then
+            echo "no post was added or changed"
+            exit 0
+          fi
+          # Vercel needs a minute or two to build; an edited post is already in the sitemap, so give the build time first.
+          sleep 150
+          # shellcheck disable=SC2086
+          node scripts/indexnow.mjs --only / $paths --wait 600

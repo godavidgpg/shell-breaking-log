@@ -1,5 +1,6 @@
-import { getAllPosts } from "@/lib/posts";
-import { site } from "@/lib/site";
+// Relative paths with the extension, so the tests can load this file without the bundler.
+import { getAllPosts } from "../../lib/posts.ts";
+import { site } from "../../lib/site.ts";
 
 const esc = (s: string) => s.replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[c]!);
 
@@ -27,7 +28,8 @@ export function GET() {
     <description>${esc(site.description)}</description>
     <language>ko</language>
     <lastBuildDate>${new Date(all[0]?.updated ?? all[0]?.date ?? "2026-01-01").toUTCString()}</lastBuildDate>
-    <atom:link href="${site.url}/feed.xml" rel="self" type="application/rss+xml" />${items}
+    <atom:link href="${site.url}/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />${items}
   </channel>
 </rss>`;
   return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
