@@ -12,7 +12,7 @@ export function FollowForm({ action, field, service }: { action: string; field: 
   const id = useId();
   if (step === "closed") {
     return (
-      <button type="button" className="btn" onClick={() => setStep("open")}>
+      <button type="button" className="btn" data-pulse="follow_open" onClick={() => setStep("open")}>
         <Mail />
         팔로우
       </button>
@@ -20,7 +20,7 @@ export function FollowForm({ action, field, service }: { action: string; field: 
   }
   return (
     // The form stays mounted after submit: removing it in the same tick would cancel the submission.
-    <form action={action} method="post" target="_blank" rel="noopener" className="follow" onSubmit={() => setStep("sent")}>
+    <form action={action} method="post" target="_blank" rel="noopener" className="follow" data-pulse-submit="follow_submit" onSubmit={() => setStep("sent")}>
       <div className="follow__row">
         <label htmlFor={id} className="sr-only">이메일 주소</label>
         {/* autoFocus: the field appears because the reader just pressed the button for it */}

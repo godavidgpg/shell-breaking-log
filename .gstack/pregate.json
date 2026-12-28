@@ -1,0 +1,17 @@
+{
+  "$schema": "https://github.com/garrytan/gstack/docs/pregate.md#pregate-v1",
+  "runner": "bun test {files}",
+  "dependencies": {
+    "lib/analytics/**": ["tests/analytics.test.ts"],
+    "lib/session.ts": ["tests/analytics.test.ts"],
+    "app/api/pulse/route.ts": ["tests/analytics.test.ts"],
+    "app/api/admin/analytics/forget/route.ts": ["tests/analytics.test.ts"],
+    "app/**/*.tsx": [],
+    "app/globals.css": [],
+    "components/**": [],
+    "scripts/**": [],
+    "next.config.ts": [],
+    "package.json": [],
+    "package-lock.json": []
+  }
+}

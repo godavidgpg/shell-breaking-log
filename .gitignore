@@ -42,3 +42,6 @@ next-env.d.ts
 
 # card images made by scripts/export-cards.mjs
 /exports/
+
+# local analytics database for development (ANALYTICS_LOCAL_DB)
+/.data/

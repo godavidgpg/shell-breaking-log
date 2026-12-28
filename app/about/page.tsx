@@ -88,6 +88,11 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+        <h2>방문 통계</h2>
+        <p>
+          어떤 글이 얼마나 읽히는지 알기 위해 방문 수를 직접 셉니다. 광고나 바깥 분석 도구는 쓰지 않고, 쿠키와 IP 주소는 저장하지 않습니다.
+          브라우저에서 추적 거부를 켜 두면 브라우저에 아무것도 남기지 않습니다.
+        </p>
       </div>
       <Follow id="follow" className="mt-8 scroll-mt-24" />
     </article>

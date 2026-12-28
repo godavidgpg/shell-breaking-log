@@ -21,6 +21,13 @@ AI로 만든 것은 무엇이든 올리고(지금은 웹 게임), 만든 과정�
 - `scripts/make-hero-strip.mjs` — 홈에서 걸어가는 용사 띠(`public/media/heroes.png`)를 게임 스프라이트로 다시 그린다. 게임 개발 서버(`http://localhost:3000`)가 떠 있어야 한다.
 - `components/Mascot.tsx` — 마스코트 SVG. 지금은 소개 페이지와 404에서만 쓴다.
 - `app/admin/*`, `app/api/admin/*`, `proxy.ts` — 비밀번호 보호 글쓰기 UI. 세션은 `lib/session.ts`.
+- 방문 통계(2026-12-28): 바깥 서비스 없이 직접 모은다. `components/Pulse.tsx`(모든 페이지에 붙는 추적기) → `app/api/pulse/route.ts`(수집, 항상 204) → Postgres 표 `pulse_events` → `/admin/analytics`(나만 보는 대시보드, `app/admin/analytics/page.tsx`).
+  - 저장소는 `lib/analytics/db.ts`가 고른다. 운영은 Vercel에 연결한 Neon Postgres(`DATABASE_URL`), 로컬은 `ANALYTICS_LOCAL_DB=<폴더>`를 주면 PGlite(프로세스 안 Postgres). 둘 다 없으면 아무것도 저장하지 않고 대시보드가 연결 방법을 안내한다. 표는 첫 요청 때 스스로 만든다.
+  - 검증과 분류는 `lib/analytics/collect.ts`(순수 함수), 집계 SQL은 `lib/analytics/queries.ts`, 화면 조각은 `components/analytics/*`, 스타일은 `app/globals.css`의 "Analytics dashboard" 아래. 날짜는 전부 한국 시간으로 자른다.
+  - 지키는 것: IP 주소와 쿠키는 저장하지 않는다(방문자는 `localStorage`의 무작위 번호 `pulse.v`). 추적 거부(DNT, GPC)면 브라우저에 아무것도 남기지 않는다. 검색 로봇은 뺀다. 관리자 쿠키가 있는 요청은 서버가 버리고, `/admin`을 연 브라우저는 `pulse.off`가 켜져 아예 보내지 않는다(내 방문 제외). 세션 리플레이처럼 화면이나 입력 내용을 담는 기능은 넣지 않는다.
+  - 새 이벤트를 세고 싶으면 요소에 `data-pulse="이름"`(누름) 또는 폼에 `data-pulse-submit="이름"`(보냄)을 붙이고 `app/admin/analytics/page.tsx`의 `TAP_NAMES`에 한글 이름을 더한다.
+  - 지나간 페이지는 Next가 숨긴 채 문서에 남겨 두므로(Activity), 추적기에서 DOM을 찾을 때는 화면에 놓인 것만 고른다.
+  - 테스트는 `npm test`(`tests/analytics.test.ts`, 메모리 PGlite). 가짜 방문 기록은 `ANALYTICS_LOCAL_DB=.data/pulse node scripts/seed-analytics.ts`로 넣는다(로컬 전용, 서버를 끄고 실행. 서버와 동시에 같은 폴더를 열면 DB가 깨진다).
 - `lib/storage.ts` — 저장 위치. `GITHUB_TOKEN`+`GITHUB_REPO`가 있으면 GitHub 커밋, 없으면 로컬 파일.
 - `lib/seo.ts` — 페이지별 canonical/OG/Twitter 메타 헬퍼(`pageMeta`)와 저자 `@id`. 새 페이지는 이걸로 메타를 만든다.
 - `lib/seo-check.ts` — 에디터 SEO 패널과 `scripts/seo-check.ts` CLI가 공유하는 검사 규칙.
@@ -48,6 +55,8 @@ AI로 만든 것은 무엇이든 올리고(지금은 웹 게임), 만든 과정�
 npm run dev                      # http://localhost:3000, 관리자 /admin
 npm run build && npm start       # 프로덕션 확인
 npm run lint
+npm test                         # 방문 통계 수집·집계 테스트
+ANALYTICS_LOCAL_DB=.data/pulse npm run dev   # 로컬 DB로 방문 통계 대시보드 확인 (/admin/analytics)
 node scripts/seo-check.ts [slug] # 글 SEO 검사 (FAIL 있으면 exit 1)
 node scripts/export-cards.mjs <slug> [주소]            # 카드를 exports/<slug>/ 에 PNG로 저장 (사이트가 떠 있어야 함)
 node scripts/sync-game.mjs <slug> <게임 dist 폴더>      # 게임 빌드를 public/games/<slug>/ 로 복사

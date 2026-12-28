@@ -11,6 +11,15 @@ function secret() {
 
 const sign = (exp: string) => createHmac("sha256", secret()).update(exp).digest("hex");
 
+/** Reads one cookie from a plain Request (route handlers that do not use NextRequest). */
+export function cookieValue(request: Request, name: string): string | undefined {
+  return request.headers
+    .get("cookie")
+    ?.split(/;\s*/)
+    .find((c) => c.startsWith(`${name}=`))
+    ?.slice(name.length + 1);
+}
+
 export function createSession(): string {
   const exp = String(Date.now() + TTL_MS);
   return `${exp}.${sign(exp)}`;

@@ -10,6 +10,7 @@ export default function AdminPage() {
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <h1 className="font-display text-3xl">글 관리</h1>
         <div className="flex gap-2">
+          <Link href="/admin/analytics" className="rounded-xl border border-border px-4 py-2">방문 통계</Link>
           <Link href="/admin/write" className="rounded-xl bg-primary px-4 py-2 text-white font-medium">새 글 쓰기</Link>
           <form method="post" action="/api/admin/logout">
             <button type="submit" className="rounded-xl border border-border px-4 py-2">로그아웃</button>

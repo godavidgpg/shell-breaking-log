@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "@/components/Icons";
+import { Pulse } from "@/components/Pulse";
 import { personId } from "@/lib/seo";
 import { profileLinks, site } from "@/lib/site";
 // Pretendard (SIL OFL), self-hosted from the npm package and split by unicode-range so a page only downloads the glyph groups it uses.
@@ -96,6 +97,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </ul>
           </div>
         </footer>
+        {/* Anonymous visit statistics for the owner's dashboard (/admin/analytics). No cookie, no third party. */}
+        <Pulse />
       </body>
     </html>
   );
